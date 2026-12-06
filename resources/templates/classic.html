@@ -1,0 +1,263 @@
+﻿ 
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<style>
+ 
+
+/* may have to subdivide p used at left and in captions */
+ 
+    
+@media   (max-width: 1580px)
+{ 
+    /* smaller screen */
+   
+    h2 { font-size: x-large; margin-top:5%; margin-left: 35%; } 
+    h3 { font-size: large; }
+    p  { font-size: large; }  /* text at left and in carousel */ 
+
+    .mainPic { display: block;
+               margin-left: auto;
+               margin-right: auto;
+               width: 70%; 
+               height: 30%;
+            }
+    
+    
+   .h1b { margin-left: 25%; }
+
+   /* left text */
+   .left1 { font-size: x-large;}
+   .left2 { font-size: large;}
+
+   /* carousel text */  
+   
+   h5 { font-size: larger;}
+   .car1 { font-size: large;} 
+
+   .lg  { font-size: x-large;}
+
+   a { font-size: xx-large;}
+
+}
+
+    
+@media   (min-width: 1580px)
+{
+    /* larger screen */
+     
+    
+    h2 { font-size: x-large; margin-top:5%; margin-left: 35%; } 
+    h3 { font-size: x-large; }
+    p  { font-size: x-large; }   
+    a  { font-size: xx-large;}
+    
+    .lg  { font-size: x-large;}
+
+    .t1 { font-size: x-large; margin-right: 8px; }
+    .leftpic { margin-left: 20% }
+    .mainPic { display: block;
+               margin-left: auto;
+               margin-right: auto;
+               width: 72%;
+               height: 60%;
+            }
+   
+     .h1b { margin-left: 40%; }
+
+       /* left text */
+   .left1 { font-size: xx-large;}
+   .left2 { font-size: x-large;}
+
+   
+   /* carousel text */ 
+   
+   h5 { font-size: larger;}
+   .car1 { font-size: large;} 
+
+}
+
+
+     
+</style>
+ 
+ 
+<div th:fragment="classic(headerStyle,literalStyle,grayBlueStyle)">
+
+    
+ <script th:inline="javascript">
+
+  // read lightMode from the environment
+  // data-dark contains the dark color
+  // data-light contains the light color
+
+  function hello() {
+      alert("hello");
+  }
+  
+  function hover() {  
+
+        var e = event.target;  
+        var lightMode = "Dark"; 
+        var darkColor = e.dataset.dark;
+        var lightColor = e.dataset.light;  
+        let color = (lightMode === "Dark") ? darkColor : lightColor;
+        e.style.color = color;
+  }
+
+  
+  function leave() {   
+
+        var e = event.target;    
+        var lightMode = "Dark";
+        var darkColor = e.dataset.dark;
+        var lightColor = e.dataset.light;  
+        let color = (lightMode === "Dark") ? "navajowhite": "blue";
+        e.style.color = color
+  }
+
+
+
+ </script>
+   
+    
+    <div class="d60 container"> 
+
+     <text class="spacer">&nbsp;</text>
+  
+     <div class="row" style="margin-left:42%; margin-top: 4%; margin-bottom: 4%"> 
+           <h2
+           
+         th:onmouseenter="hover()" 
+         th:onmouseleave="leave()" 
+         th:data-light="red"
+         th:data-dark="lightgoldenrodyellow"
+           
+           th:style="${headerStyle}">Insurance Company - Welcome !</h2>  
+    </div>
+
+    <br />
+
+
+            <div class="row">
+
+                <div class="col-md-2">
+
+                    <br /><br />
+
+                    <div>
+                        <h3          
+                            th:onmouseenter="hover()" 
+                            th:onmouseleave="leave()" 
+                            th:data-light="red"
+                            th:data-dark="lightgoldenrodyellow" 
+                            class="left1" th:style='${literalStyle}'>New customer?</h3>
+                        <p class="left2" th:style='${literalStyle}'>
+                            Please register here.
+                        </p>
+
+                        <p class="left2">
+                           <a class="btn btn-primary"  th:href="@{/register}"> Register </a>
+                        </p>  
+                    </div>
+
+                    <br /><br /><br />
+
+                    <div>
+                        <h3  
+                            th:onmouseenter="hover()" 
+                            th:onmouseleave="leave()" 
+                            th:data-light="red"
+                            th:data-dark="lightgoldenrodyellow"
+                           class="left1" th:style='${literalStyle}'>Existing customer?</h3>
+
+                        <p class="left2" th:style='${literalStyle}'>
+                            Update customer and policy info.
+                        </p>
+
+                        <p class="left2">
+                           <a class="btn btn-primary" th:href="@{/signin}"> Review </a>
+                        </p>
+                    </div>
+
+
+                </div>
+
+                
+
+                <div  style="margin-left:100px" class="col"> 
+
+                <!-- from link --> 
+
+
+<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+    <ol class="carousel-indicators">
+        <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+    </ol>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/images/lake.jpg" class="r1 d-block w-100" alt="..." height="500px">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Welcome</h5>
+            <p class="car2" style="color:white;">Now is a great time to buy Insurance</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+              <img src="/images/road.jpg" class="r1 d-block w-100" alt="..." height="500px">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Choices</h5>
+                <p class="car2" style="color:white; ">Let us meet all your insurance needs</p>
+              </div>
+        </div>
+        <div class="carousel-item">
+              <img  src="/images/sunset.jpg" class="r1 d-block w-100" alt="..." height="500px">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Check out our products</h5>
+                <p class="car2" style="color:white; ">Look forward to serving you</p>
+              </div>
+        </div>
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+    </a>
+</div> 
+
+</div> <!-- end carousel block -->
+
+              
+
+
+        </div>
+
+        <br />
+
+        <div class="row" style="margin-left: 44%;">
+               <h2  
+
+                 
+             th:onmouseenter="hover()" 
+         th:onmouseleave="leave()" 
+         th:data-light="red"
+         th:data-dark="lightgoldenrodyellow"
+
+                   th:style="${grayBlueStyle}">
+                    We appreciate your business!</h2> 
+        
+
+            </div> 
+            </div>
+
+    <br /> 
+            
+     
+
+    </div> 
+    </html>
+    

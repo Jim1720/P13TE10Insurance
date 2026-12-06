@@ -1,0 +1,185 @@
+ 
+ <!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+ 
+
+<div th:fragment="start(headerStyle,startTextStyle,startLinkStyle,lightMode)"> 
+
+      
+ <script th:inline="javascript">
+
+  // read lightMode from the environment
+  // data-dark contains the dark color
+  // data-light contains the light color
+
+  function hello() {
+      alert("hello");
+  }
+  
+  function hover() {  
+
+        var e = event.target;  
+        var lightMode = "Dark"; 
+        var darkColor = e.dataset.dark;
+        var lightColor = e.dataset.light;  
+        let color = (lightMode === "Dark") ? darkColor : lightColor;
+        e.style.color = color;
+  }
+
+  
+  function leave() {   
+
+        var e = event.target;    
+        var lightMode = "Dark";
+        var darkColor = e.dataset.dark;
+        var lightColor = e.dataset.light;  
+        let color = (lightMode === "Dark") ? "navajowhite": "blue";
+        e.style.color = color
+  }
+
+
+
+ </script>
+   
+
+  <style>
+ 
+    .r { border-radius: 10%; }  
+    .spacer { margin-left: 225px;}
+
+    
+@media   (max-width: 1580px)
+{ 
+    /* smaller screen */
+  
+    h2 { font-size: x-large; margin-top:5%; margin-left: 35%; }
+    .t1  { font-size: large; margin-right: 8px; }
+     a   { font-size: large;} 
+      
+    .mainPic { display: block;
+               margin-left: auto;
+               margin-right: auto;
+               width: 70%; 
+               height: 30%;
+            }
+    
+      footer { margin-top: 2% } 
+
+}
+
+    
+@media   (min-width: 1580px)
+{
+    /* larger screen */
+    
+    h2 { font-size: xx-large; margin-left: 40%; margin-top: 6%; margin-bottom: 2%; font-family: arial; } 
+     a  { font-size: x-large;} 
+
+    .t1 { font-size: x-large; margin-right: 8px; }
+    .leftpic { margin-left: 20% }
+    .mainPic { display: block;
+               margin-left: auto;
+               margin-right: auto;
+               width: 72%;
+               height: 60%;
+            }
+    footer { margin-top: 2% }
+     
+}
+
+  </style>
+
+  <!-- note to  developer 
+  
+  see if bean can get data into style="color: white"
+  passing "color:white" back; test it!
+  
+  -->
+
+  
+<!-- java script claimpage.js reads colors to set css variables for outline solid color  settings.-->
+<div id="StartScreen"></div>
+<div id="LightModeEffects"></div>
+<div id="bodyColor"   th:data-color="${bodyColor}"></div>
+<div id="literalColor"  th:data-color="${literalColor}"></div> 
+<div id="headerColor" th:data-color="${headerColor}"></div>  
+<div id="messageColor" th:data-color="${messageColor}"></div>  
+ 
+<!-- for highlighting th:data-hover-class could be used or the mouse over functions
+     need several hover class variables: th:data-hover-class=${a} 
+     headerHoverClass and linkHoverClass vars would multiply screen by screen 
+     skipping for now -->
+
+    <h2  id="title"
+         th:onmouseenter="hover()" 
+         th:onmouseleave="leave()"
+         th:data-id="title"
+         th:data-light="red"
+         th:data-dark="lightgoldenrodyellow"
+         th:style='${headerStyle}'>Insurance Company - Welcome!</h2> <br/> 
+      
+    <div class="row">    
+        <img class='r1 leftpic mainPic img-responsive' alt="rock picture" 
+              src="/images/rock.jpg">
+  </div> 
+ 
+  <!-- start1 start2 -->
+  <!-- white , gray -- for dark mode -->
+  <!-- blue, dodger blue -- for light mode -->
+
+ <!-- th:style='${@lightBean.getStartTextStyle()}'   -->
+ <!-- th:style='${@lightBean.getStartLinkStyle()}' -->
+
+    
+
+  <footer width='95%'>
+    <br> 
+         <text class="spacer">&nbsp;</text>
+         <text  th:onmouseenter="hover()" 
+                th:onmouseleave="leave()"
+               th:data-light="blue"
+               th:data-dark="lightgoldenrodyellow"
+               class='t1' th:style='${headerStyle}'>
+               E10Insurance - Spring Boot
+         </text>
+         <text class='t1' th:style='${startTextStyle}'>Find out info here</text> 
+         <a  th:onmouseenter="hover()"   
+             th:onmouseleave="leave()"
+              th:data-light="blue"
+              th:data-dark="lightgoldenrodyellow"
+           class="a1" th:href="@{/info}"  th:style='${startLinkStyle}'>Info</a>
+         <text class='t1' th:style='${startTextStyle}'>Find about here...</text>
+          <a  th:onmouseenter="hover()" 
+              th:onmouseleave="leave()"  
+              th:data-light="blue"
+              th:data-dark="lightgoldenrodyellow"
+              class="a1" th:href='@{/about}'  th:style='${startLinkStyle}'>About</a>
+         <text class='t1'th:style='${startTextStyle}'>Time to buy...</text>
+         <a   th:onmouseenter="hover()" 
+              th:onmouseleave="leave()"  
+              th:data-light="blue"
+              th:data-dark="lightgoldenrodyellow"
+              class="a1" th:href='@{/register}'  th:style='${startLinkStyle}'>
+         <text  th:text="${startScreenDate}"></text></a>  
+
+         <text class='t1' th:style='${startTextStyle}'>See.</text>
+         <a  th:onmouseenter="hover()" 
+             th:onmouseleave="leave()"  
+               th:data-light="blue"
+               th:data-dark="lightgoldenrodyellow"
+               class="a1" th:href="${appsLink}"  th:style='${startLinkStyle}'>Apps</a>
+         <text class='t1' th:style='${startTextStyle}'>Return.</text>
+         <a  th:onmouseenter="hover()" 
+             th:onmouseleave="leave()"  
+             th:data-light="blue"
+             th:data-dark="lightgoldenrodyellow"
+             class="a1" th:href="${startLink}"  th:style='${startLinkStyle}'>Start</a>
+     
+   </footer>
+ 
+ </div>  
+ 
+  
+ 
+
+ </html>

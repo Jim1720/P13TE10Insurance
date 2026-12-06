@@ -1,0 +1,10 @@
+
+
+10 test / for new fonts
+   large - update, claim have issues
+   large - fix hist font to blue, black for hdr, dtl
+   large - plans services not working all have sm font 
+   small - classic signin admin misaligned
+   small - menu update misaligned; claim looks pretty good; 
+   small - hist looks good
+   small - plan,serv lists fit finish not fitting well

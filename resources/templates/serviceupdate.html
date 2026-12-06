@@ -1,0 +1,131 @@
+ 
+ <!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+ 
+ 
+        
+<div th:fragment="serviceupdate"> 
+        
+<style>
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h3 { font-size: large; margin-left: 25%;  margin-top: 2%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+    .lg { font-size: large; font-family: Arial }
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h3 { font-size: x-large; margin-left: 35%; margin-top: 4% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    .lg { font-size: x-large; font-family: Arial }
+
+}
+</style>
+
+        
+<form method="post" th:object="${service}"  th:action="@{/serviceupdate}"> 
+ 
+ <div class="container">  
+
+    <div class="row"><br></div>
+
+    <div class="row"><br></div>
+    
+    <div class="row"><br></div>
+  
+    <div class="row">
+  
+                    <div class='col-md-4'></div>
+    
+                    <div class='col-md-4'> 
+    
+                            <h3 th:style='${@lightBean.getHeaderStyle()}'>Update Service</h3> 
+                            
+                    </div>
+    
+    </div>
+  
+    
+  
+    <div class="row"><br></div>
+    
+    <div class="row"><br></div>
+  
+            
+    <div class="row"> 
+  
+            <div class='col-md-4'></div>
+  
+            <div class='col-md-4'> 
+  
+                    <label th:style='${@lightBean.getLabelStyle()}' for='ServiceName' class="lg st1 control-label">Service Name:</label> <br>
+                    <input readonly type='text' class="lg st1 form-control" th:field="*{ServiceName}"><br><br>
+  
+                    <label th:style='${@lightBean.getLabelStyle()}' for="ClaimType" class="lg st1 control-label">Claim Type:</label> <br>
+                    <input type='text' class="lg st1 form-control" th:field="*{ClaimType}"><br>
+  
+                    <label th:style='${@lightBean.getLabelStyle()}' for="Cost" class="lg st1 control-label">Cost:</label> <br>
+                    <input type='text' class="lg st1 form-control" th:field="*{Cost}"><br>
+  
+            </div>
+    </div> 
+     
+    
+    <div class="row"><br></div>
+    
+    <div class="row" style="margin-left: 380px">   
+   
+                    <button type="submit" class="lg st1 b1 btn btn-primary st1">Update Service</button>  
+                   
+                    <a th:href="@{/servicelist}"
+                       class="lg st1 b1 btn btn-primary st1">Service List</a>  
+  
+    </div>
+  
+    <div class="row"><br></div>
+     
+    <div class="row"> 
+  
+            <div class='col-md-4'></div>
+    
+            <div class='col-md-6 message'
+                 style="color:burlywood;font-family:arial;font-size:large;">  
+  
+                 <div th:style='${@lightBean.getMessageStyle()}'> 
+                        <!-- session bean message will override default if set. -->
+                        <div th:unless="${@sessionBean.GetMessage().equals('')}">
+                        <text class="lg" th:text="${@sessionBean.GetMessage()}"/>
+                        </div>
+                        <div th:if="${@sessionBean.GetMessage().equals('')}">
+                        <text class="lg">Enter Data for service update</text>
+                        </div>
+                 </div>
+                    
+            </div>
+  
+    </div>
+   
+   
+  
+  </div> 
+
+  </form>
+
+  </div>
+  
+  

@@ -1,0 +1,11 @@
+<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				  <configuration>
+					<archiver>
+						<mainClass>
+							p20.e10insurance.e10insurance.E10insuranceApplication
+						</mainClass>
+					</archiver>
+				</configuration>
+			</plugin>

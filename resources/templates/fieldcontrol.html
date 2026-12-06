@@ -1,0 +1,110 @@
+!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+   
+ 
+<div th:fragment="fieldcontrol(headerStyle,labelStyle,textStyle)">  
+
+<style>
+
+#center { margin-left: 480px;}
+
+
+
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h3 { font-size: large; margin-left: 25%;  margin-top: 2%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+    .lg { font-size: large; font-family: Arial }
+
+    
+     .large { font-family: arial; font-size: large;}
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h3 { font-size: xx-large; margin-left: 45%; margin-top: 4% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    .lg { font-size: x-large; font-family: Arial }
+
+    
+    .large { font-family: arial; font-size: x-large;}
+
+}
+
+</style>
+
+<form method="post" th:object="${fieldcontrol}"  th:action="@{/fieldcontrol}"> 
+
+<div  class="container d60">  
+
+        
+        <div class="row"><br></div>
+
+        <div class="row"><br></div> 
+
+    
+
+         <h3 th:style='${headerStyle}'>Field Setting</h3> 
+                        
+               
+
+        <div id="center">   
+        <div class="row"><br></div>
+
+        <div class="row"><br></div> 
+
+        <div class="row"> 
+            <div class="col-4">    
+                <label  th:style='${labelStyle}' class="lg control-label st1">
+                    Field Setting:
+                </label> 
+                <select th:style='${textStyle}'  
+                        class="lg form-control st1" th:field="*{FieldSetting}">  
+                        <option th:value="Dark" value="Dark">Dark</option>
+                        <option th:value="Light" value="Light">Light</option>
+                </select> 
+            </div> 
+        </div>
+         
+        <br >
+        <div class="row" >
+            <div  th:style='${literalStyle}'>
+                <p class="large"> Setting changes are in effect for this session only. </p>
+            </div>
+        </div>
+
+</div>
+
+
+        <div class="row" style="margin-top: 35px; ">   
+  
+                <div class='col-md-5'></div>
+      
+                <div class='col-md-6'>  
+                        
+                    <button type="submit"   class="lg btn btn-primary st1">    Confirm Change</button> 
+                    <a th:href="@{/menu}"  class="lg btn btn-primary st1 b1"> Cancel</a>  
+                
+                </div> 
+        </div> 
+
+  
+
+    </form>
+
+</div>
+  

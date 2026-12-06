@@ -1,0 +1,7 @@
+Read Me P13TE10Insurance Dec 5 2026
+====================================
+
+1. coded user customer search from sign in
+2. hi lited info screen
+3. coded new claim id for adj.copy to match msg on screen
+4. fixed hist focus button

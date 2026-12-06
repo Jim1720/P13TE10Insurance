@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+   
+ 
+<div th:fragment="signin(headerStyle,labelStyle,textStyle,messageStyle,message)">  
+
+        
+ <script th:inline="javascript">
+
+  // read lightMode from the environment
+  // data-dark contains the dark color
+  // data-light contains the light color
+
+  function hello() {
+      alert("hello");
+  }
+  
+  function hover() {  
+
+        var e = event.target;  
+        var lightMode = "Dark"; 
+        var darkColor = e.dataset.dark;
+        var lightColor = e.dataset.light;  
+        let color = (lightMode === "Dark") ? darkColor : lightColor;
+        e.style.color = color;
+  }
+
+  
+  function leave() {   
+
+        var e = event.target;    
+        var lightMode = "Dark";
+        var darkColor = e.dataset.dark;
+        var lightColor = e.dataset.light;  
+        let color = (lightMode === "Dark") ? "navajowhite": "blue";
+        e.style.color = color
+  }
+
+
+
+ </script>
+
+<style>
+
+
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h3 { font-size: large; margin-left: 40%;  margin-top: 2%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+    .lg { font-size: large; font-family: Arial }
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h3 { font-size: x-large; margin-left: 35%; margin-top: 4% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    .lg { font-size: x-large; font-family: Arial }
+
+}
+
+
+
+
+</style>
+
+<form method="post" th:object="${signin}"  th:action="@{/signin}"> 
+
+<div  class="d60 container">  
+
+        <br />
+
+        <h3 
+          th:onmouseenter="hover()" 
+          th:onmouseleave="leave()" 
+          th:data-light="red"
+          th:data-dark="lightgoldenrodyellow"
+          th:style='${headerStyle}'>Customer Sign In</h3>  
+                
+        <div class="row"><br></div>
+        
+        <div class="row"><br></div> 
+
+        <div class="row"> 
+  
+                <div class='col-md-4'></div>
+      
+                <div class='col-md-4'>  
+
+                        <label  th:style='${labelStyle}' class="lg control-label st1">Customer Id Number:</label> 
+                        <input th:style='${textStyle}' id="custid" type="text" class="lg form-control st1" th:field="*{custid}">
+                          <br>
+                        <label  th:style='${labelStyle}' class="lg control-label st1">Customer Password:</label> 
+                        <input th:style='${textStyle}' id="custpass" type="password" class="lg form-control st1" th:field="*{custpass}">   
+              
+                </div>    
+         
+        </div>
+        
+        <div class="row"><br></div> 
+         
+        <div class="row">   
+  
+                <div class='col-md-4'></div>
+      
+                <div class='col-md-6'>  
+                        
+                    <button type="submit"   class="lg btn btn-primary st1">    Sign In</button> 
+                    <a th:href="@{/start}"  class="lg btn btn-primary st1 b1"> Cancel</a>  
+                    <a th:href="@{/usercustlist}"  class="lg btn btn-primary st1 b1"> Cust List</a> 
+                
+                </div> 
+        </div> 
+
+        <div class="row"><br></div> 
+        
+        <div class="row">   
+  
+                <div class='col-md-4'></div>
+      
+                <div class='col-md-6'>  
+                    <div style='font-family:arial;'>
+
+                        <div th:style='${messageStyle}'>
+                                <!-- session bean message will override default if set. -->
+                                <div class='lg' th:unless="${message.equals('')}">
+                                <text  th:text="${message}"/>
+                                </div>
+                                <div  
+                                        th:onmouseenter="hover()" 
+                                        th:onmouseleave="leave()" 
+                                        th:data-light="red"
+                                        th:data-dark="lightgoldenrodyellow"
+                                                                
+                                class='lg' th:if="${message.equals('')}">
+                                        <text>Enter customer id and password to sign in.</text>
+                                </div>
+                       </div>
+
+                    </div>
+              </div>
+        </div> 
+ 
+
+  
+
+</form>
+
+</div>
+  
+

@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+
+
+<div th:fragment="notverified"> 
+
+ <style>
+   .para { font-size: large;} 
+
+   .lg { font-size: large; font-family: arial }
+
+ </style>
+
+<div class='container'>  
+ <br><br>
+ <br>
+ 
+ <div style="margin-left: 30%; margin-top: 10%">
+
+         <h3 th:style='${@lightBean.getHeaderStyle()}'> Improper Sign in attempt </h3> 
+
+ </div> <br>
+
+  
+ <div style="margin-left: 30%"> 
+
+    <p th:style='${@lightBean.getLabelStyle()}' class="lg">
+
+        Please sign in through the application screen
+
+    </p>
+
+</div>
+      
+   
+ 
+<a style="margin-left: 30%; margin-top: 25px;" th:href="@{/start}"    class="btn btn-primary st1 b1"> Return</a>
+
+ </div>
+      

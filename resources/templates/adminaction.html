@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org"> 
+
+<div th:fragment="adminaction"> 
+
+<style>     
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h3 { font-size: large; margin-left: 25%;  margin-top: 2%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+    .lg { font-size: large; font-family: Arial }
+
+    
+    .st1 { font-family: Arial;
+          font-size: larger }
+
+     .b1 { color: white; margin: 2px;
+         font-size:  larger;  }
+
+      .message { font-family: Arial; font-size: large;}
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h3 { font-size: xx-large; margin-left: 35%; margin-top: 8% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    .lg { font-size: x-large; font-family: Arial }
+
+
+    .st1 { font-family: Arial;
+          font-size: x-large }
+
+     .b1 { color: white; margin: 5px;
+         font-size:  x-large;  } 
+     
+     .message { font-family: Arial; font-size: x-large;  margin-top : 4%; margin-left: 38%;}
+
+}
+</style>
+
+    
+<div class="container" id="actionscreen">
+
+<form method = "post" th:object="${adminaction}" th:action="@{/adminaction}">  
+
+   <h3 th:style='${@lightBean.getHeaderStyle()}'>Administrator Actions</h3>    
+
+   <div class="row"><br></div>
+
+
+    <div class="row"> 
+    
+            <div class='col-md-3'></div> 
+            <div class='col-md-3'> 
+    
+                    <label th:style='${@lightBean.getLabelStyle()}' for='admId' class="lg st1 control-label">Current Customer:</label> <br>
+                    <input th:style='${@lightBean.getTextStyle()}' type='text' class="lg st1 form-control" th:field="*{CurrentCustomer}"><br><br>
+     
+            </div>
+    </div>   
+
+    <div class="row"> 
+  
+        <div class='col-md-3'></div>
+
+        <div class='col-md-3'>  
+     
+
+                <label th:style='${@lightBean.getLabelStyle()}'  for='newPassword' class="lg st1 control-label">New Password:</label> <br>
+                <input th:style='${@lightBean.getTextStyle()}' type='password' class="lg st1 form-control" th:field="*{NewPassword}"><br><br>
+
+                <label th:style='${@lightBean.getLabelStyle()}'  for="newCustId" class="lg st1 control-label">New Customer Id:</label> <br>
+                <input th:style='${@lightBean.getTextStyle()}' type='text' class="lg st1 form-control" th:field="*{NewCustomer}"><br>
+
+        </div>
+        <div class='col-md-3'>       
+  
+            <label th:style='${@lightBean.getLabelStyle()}'  for='newPassword2' class="lg st1 control-label">Confirm Password:</label> <br>
+            <input th:style='${@lightBean.getTextStyle()}' type='password' class="lg st1 form-control" th:field="*{NewConfirmPassword}"><br><br>
+
+            <label th:style='${@lightBean.getLabelStyle()}' for="newCustId2" class="lg st1 control-label">Confirm Customer Id:</label> <br>
+            <input th:style='${@lightBean.getTextStyle()}' type='text' class="lg st1 form-control" th:field="*{NewConfirmCustomer}"><br>
+
+        </div>
+     </div>
+
+ 
+
+<div class="row"><br></div>
+ 
+<div style="display:inline;">   
+ 
+        <button  type="submit" id="action" value="customerList" class="st1 b1 btn btn-primary">List Customers</button>
+ 
+        <button  type="submit" id="action" value="customerSearch" class="st1 b1 btn btn-primary">Search</button>
+     
+        <button  type="submit" id="action" value="resetpassword" class="st1 b1 btn btn-primary">Reset Password</button>  
+    
+        <button  type="submit" id="action" value="resetcustomer" class="st1 b1 btn btn-primary">Reset Customer</button>  
+      
+        <button  type="submit" id="action" value="planlist" class="st1 b1 btn btn-primary">Plans</button>  
+     
+        <button  type="submit" id="action" value="servicelist" class="st1 b1 btn btn-primary">Services</button>  
+    
+</div>
+
+<br /> 
+
+        <div class="message" style="display:inline" >
+                <!-- session bean message will override default if set. -->
+                <div th:unless="${@sessionBean.GetMessage().equals('')}">
+                        <text th:style='${@lightBean.getMessageStyle()}' th:text="${@sessionBean.GetMessage()}"/>
+                </div>
+                <div th:if="${@sessionBean.GetMessage().equals('')}">
+                        <text th:style='${@lightBean.getMessageStyle()}'>Enter Administrator Id and Password to sign in.</text>
+                </div>
+        </div>
+
+
+
+     <input style="visibility:hidden" 
+     id="buttonAction"
+     type="text"
+     th:field="*{buttonAction}" />
+ 
+</form> 
+</div>

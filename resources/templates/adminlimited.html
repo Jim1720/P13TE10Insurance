@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org"> 
+
+<div th:fragment="adminlimited"> 
+
+    
+<div class="container" id="actionscreen">
+
+<form method = "post" th:object="${adminaction}" th:action="@{/adminaction}"> 
+ 
+    <div class="row"><br></div>
+    <div class="row"><br></div>
+    <div class="row"><br></div>
+
+    <div class="row">
+
+            <div class='col-md-3'></div> 
+            <div class='col-md-5'> 
+
+                    <h3 th:style='${@lightBean.getHeaderStyle()}'>Administrator Actions</h3>  
+            </div> 
+    </div> 
+
+   
+   <div class="row"><br></div> 
+ 
+
+<div class="row"><br></div>
+ 
+<div style="margin-left:280px; margin-top:100px">    
+
+   
+        <button type="submit" id="action" value="planlist" class="st1 b1 btn btn-primary st1">Plan Actions</button>  
+        
+        <button type="submit" id="action" 
+               value="servicelist"
+                class="st1 b1 btn btn-primary st1"
+                style="margin-left: 25px">
+
+            Service Actions</button>  
+      
+     
+</div>
+
+<br>
+   <div class="row"> 
+  
+        <div class='col-md-3'></div>
+       
+        <div class='col-md-8 message'
+             style="color:burlywood;font-family:arial;font-size:large;">  
+
+             <div th:style='${@lightBean.getLiteralStyle()}'>
+            <!-- session bean message will override default if set. -->
+                <div th:unless="${@sessionBean.GetMessage().equals('')}">
+                        <text th:text="${@sessionBean.GetMessage()}"/>
+                </div>
+                <div th:if="${@sessionBean.GetMessage().equals('')}">
+                        <text>Plan and service maintenance menu</text>
+                </div>
+             </div>
+                
+        </div>
+
+    </div>
+
+
+     <input style="visibility:hidden" 
+     id="buttonAction"
+     type="text"
+     th:field="*{buttonAction}" />
+ 
+</form> 
+</div>

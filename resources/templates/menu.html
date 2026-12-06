@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<div th:fragment="menu(headerStyle,messageStyle,message)"> 
+
+    
+<style>
+
+
+    @media   (max-width: 1580px)
+    {
+        /* smaller screen */
+    
+         h3 { font-size: x-large; margin-left: 40%;  margin-top: 8%; margin-bottom: 2%;}
+    
+        .left { margin-left: 30% }  
+        .top { margin-top: 4%; margin-bottom: 4%; }
+    
+        .para { font-size: large;}  
+        .lg { font-size: large; font-family: Arial }
+
+        .mainPic { display: block;
+              margin-left: auto;
+              margin-right: auto;
+              width: 82%;
+              height: 450px
+            }
+
+        
+         /* message alignment */
+         .msgleft { margin-left: 35%; margin-top: 2%;}
+
+         .btn { margin-left: 5%; margin-top: 2%;}
+    
+    }
+    
+    
+    @media   (min-width: 1580px)
+    {
+        /* larger screen */ 
+    
+        h3 { font-size: xx-large; margin-left: 40%; margin-top: 8%; margin-bottom: 8%; }
+    
+    
+        .left { margin-left: 20% } 
+        .top { margin-top: 4%; margin-bottom: 4%; } 
+          
+        .lg { font-size: x-large; font-family: Arial }
+
+        .mainPic { display: block;
+              margin-left: auto;
+              margin-right: auto;
+              width: 82%;
+              height: 520px
+            }
+
+            /* button alignment */
+            
+         .st1left { margin-top: 4%; margin-left: 10%; margin-bottom: 3%;}
+         .st1 { margin-top: 4%; margin-left: 3%; margin-bottom: 3%;}
+
+         /* message alignment */
+         .msgleft { margin-left: 35%; margin-top: 2%;}
+
+         
+         
+         .btn { margin-left: 4%; margin-top: 2%;}
+
+    
+    }
+    
+    
+    
+    
+    </style>
+
+
+<div class="d75 container"> 
+
+
+    <h3 th:style='${headerStyle}'>Main Menu</h3>
+ 
+    <div class="row">   
+         <img class='r1 mainPic' src='/images/lake.jpg'>  
+   </div>
+   <br>
+  
+   <div class="btn" style="display:inline"> 
+
+            <a class='lg st1left b1  btn btn-primary' th:href="@{/update}">
+                            Update Info
+            </a>  
+
+     
+
+        <a class='lg st1 b1 btn btn-primary' th:href="@{/claim}">
+                        File Claim
+        </a>  
+ 
+
+        <a class='lg st1 b1 btn btn-primary' th:href="@{/history}">
+                         History
+        </a>  
+
+    
+ 
+
+        <a class='lg st1 b1 btn btn-primary' th:href="@{/plan}">
+                         Plan
+        </a>  
+ 
+
+        <a class='lg st1 b1 btn btn-primary' th:href="@{/signout}">
+                        Signout  
+        </a>  
+ 
+
+        <a class='lg st1 b1 btn btn-primary' th:href="@{/fieldcontrol}">
+                        Settings
+        </a>   
+</div>
+<br>  
+
+<div class="msgleft" th:style='${messageStyle}'> 
+    <!-- session bean message will override default if set. -->
+    <div th:unless="${message.equals('')}">
+        <text class="lg" th:text="${message}"></text>
+    </div>
+    <div class="lg" th:if="${message.equals('')}">
+            <text></text>
+    </div>
+</div>
+                  
+</div>
+
+</div>
+
+</div>

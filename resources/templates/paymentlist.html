@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+
+<div th:fragment="paymentlist(headerStyle,paymentsClaimId,sectionStyle,detailStyle)">   
+
+<style>
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h2 { font-size: large; margin-left: 38%;  margin-top: 10%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+    .lg { font-size: large; font-family: Arial }
+    
+    .lg { font-family: arial; font-size: large }
+    td { font-family: arial; font-size: large }
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h2 { font-size: x-large; margin-left: 35%; margin-top: 10% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    .lg { font-size: x-large; font-family: Arial }
+    
+    .lg { font-family: arial; font-size: x-large }
+    td { font-family: arial; font-size: x-large }
+
+}
+</style>
+<div class="container">  
+
+<form method="post" th:object="${paymentlist}"  th:action="@{/paymentlist}"> 
+
+    
+    <h2 id="PaymentListScreen" th:style='${headerStyle}' class='h2'>Payment List</h2> 
+
+    <!-- ClaimIdNumber --> 
+    <div th:style='${headerStyle}' 
+        class='lg'
+        th:text="${paymentsClaimId}"></div> <br/>
+    
+    <div th:each="p: ${paymentlist.getPaymentList()}"> 
+
+        <div class="row"> 
+            <div th:style="${sectionStyle}" class="lg col-md-4"> Payment Amount </div>
+            <div th:style="${sectionStyle}" class="lg col-md-4"> Payment Date</div>  
+        </div> 
+
+        <div class="row">  
+            <div class="lg col-md-4" th:style="${detailStyle}"
+                 th:text="${p.paymentAmount}">  </div>  
+            <div class="lg col-md-4" th:style="${detailStyle}"
+                 th:text="${p.paymentDate}">  </div>  
+          </div> <!-- end row 2 --> 
+
+    </div> 
+
+    <br />
+    <!-- buttons -->
+    <div id="btnRow" style="display:inline">
+        <button    
+            class="lg btn btn-primary"
+            id="return"  
+            th:value="return">
+            Return  
+        </button> 
+    </div>
+
+    
+
+<!-- detect which button was used... return or menu -->
+<input style="visibility:hidden" 
+id="buttonAction"
+type="text"
+th:field="*{buttonAction}" />
+
+
+
+</form> <!-- end form -->
+
+</div>  <!-- end container -->
+</div>  <!-- end fragment -->
+</html> 

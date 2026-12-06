@@ -1,0 +1,11 @@
+P6 E10Insurance Nov 8
+---------------------
+
+1. supported longer query string for milliseconds for E20 auth record lookup to fix found bug
+   E20 returned all records and blew up
+
+2. upgrade changes -
+   a. put all autowired fields in constructors
+   b. fix httpheader and httpentity codings
+
+3. stored in prod backups because it is a prod reinsteall upgrade.

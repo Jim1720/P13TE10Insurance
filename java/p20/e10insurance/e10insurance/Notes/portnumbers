@@ -1,0 +1,6 @@
+
+PORT 80 <- use when asked for port number on deployment
+E10PortNumer 8080
+
+app properties
+ server.port = 80

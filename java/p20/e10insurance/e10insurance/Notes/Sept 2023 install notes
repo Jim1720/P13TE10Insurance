@@ -1,0 +1,22 @@
+
+***************** E10 ************************************
+* updated pom from notes and used 80 for everyting
+* then changed port=8080 and Praise God it works
+***********************************************************
+everything pointed to 80 and the local jar ran on 80
+after azuring the app changed port = 8080
+*** pom code **
+
+march 23 pom used this and it works
+
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId> 
+				<version>2.3.0.RELEASE</version>  
+				<configuration>
+				<mainClass>p20.e10insurance.e10insurance.E10insuranceApplication</mainClass> 
+			</configuration> 
+			</plugin>
+		</plugins>
+	</build> 

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+  <html xmlns:th="http://www.thymeleaf.org">
+  
+  
+  
+ <div th:fragment="servicelist"> 
+
+    
+  <style>
+
+    a:hover { color: skyblue;} 
+
+    
+    
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h2 { font-size: large; margin-left: 38%;  margin-top: 2%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+    .lg { font-size: large; font-family: Arial }
+
+    
+    .lg { font-family: arial; font-size: large }
+    td { font-family: arial; font-size: large }
+
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h2 { font-size: x-large; margin-left: 35%; margin-top: 4% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    .lg { font-size: x-large; font-family: Arial }
+
+    
+    .lg { font-family: arial; font-size: x-large }
+    td { font-family: arial; font-size: x-large }
+
+
+}
+
+
+  </style>
+
+    
+<form method="post" th:object="${servicelist}"  th:action="@{/servicelist}"> 
+
+<div class="container" id="ServiceListScreen"> 
+
+    <br> 
+    <br> 
+    <br> 
+    <h2 th:style='${@lightBean.getHeaderStyle()}'  >Service List</h2> <br>
+
+    <br>
+    <div class="row" form-control>  
+            <div class="col-md-4"></div>
+            <div class="col-md-6"> 
+                <a th:href="@{/serviceadd}"  class="lg btn btn-success st1 b1"> Add Service ... </a>
+            </div>
+    </div> 
+    <br>
+       
+    <div class="row" form-control>
+          
+         <table class="table">
+                
+                     <thead>
+                        <tr>
+                            <td th:style="${@lightBean.getOptionalStyle('white','black')}">Service</td>
+                            <td th:style="${@lightBean.getOptionalStyle('white','black')}">Claim Type</td>  
+                            <td th:style="${@lightBean.getOptionalStyle('white','black')}">Cost</td> 
+                        </tr>  
+                     </thead>
+                     <tbody th:each="service: ${servicelist.getServices()}">  
+                         <tr>
+                            <td th:style="${@lightBean.getOptionalStyle('lawngreen','blue')}"
+                                th:text=${service.ServiceName}></td>
+
+                            <td th:style="${@lightBean.getOptionalStyle('lawngreen','blue')}"
+                                th:text="${service.ClaimType}"></td> 
+
+                            <td th:style="${@lightBean.getOptionalStyle('lawngreen','blue')}"
+                                th:text="${service.Cost}"></td> 
+
+                            <td>
+                                
+                                <button  id="action" th:href="${@sessionBean.getAppsLink()}"  
+                                    th:value="'edit' + ${service.ServiceName}"  
+                                    class="st1 b1 btn btn-primary st1"
+                                    th:style='${@lightBean.getStartLinkStyle()}'>
+                                    Edit
+                                </button>
+
+                            </td>
+
+                            <td>
+                                
+                                <button  id="action" th:href="${@sessionBean.getAppsLink()}"  
+                                    th:value="'delx' + ${service.ServiceName}"  
+                                    class="st1 b1 btn btn-primary st1"
+                                    th:style='${@lightBean.getStartLinkStyle()}'>
+                                    Remove
+                                </button>
+                                
+                            </td>
+                            </tr>
+                    </tbody>
+        </table>
+
+</div>
+
+   
+<div style="color:lawngreen" class="row lg" form-control>
+  
+<div th:style="${@lightBean.getOptionalStyle('white','blue')}">
+    <div th:unless="${@sessionBean.GetMessage().equals('')}">
+        <text class="lg" th:text="${@sessionBean.GetMessage()}"/>
+    </div>
+    <div th:if="${@sessionBean.GetMessage().equals('')}">
+        <text class="lg">Plan List.</text>
+    </div>
+</div>
+
+</div>  
+
+<br>
+<div class="row" form-control>  
+        <div class="col-md-4"></div> 
+        <div class="lg col-md-3"> 
+            <a th:href="@{/adminaction}"  class="lg btn btn-primary st1 b1"> Admin Action </a>
+        </div>
+</div> 
+    
+</div> <!-- end container -->
+
+
+<!-- detect which button was used... edit or remove... -->
+<input style="visibility:hidden" 
+id="buttonAction"
+type="text"
+th:field="*{buttonAction}" />
+        
+
+<input style="visibility:hidden" 
+id="serviceName"
+type="text"
+th:field="*{serviceName}" />
+
+</form> <!-- end form -->
+
+</div>
+</html>

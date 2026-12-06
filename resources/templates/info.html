@@ -1,0 +1,180 @@
+  
+ <!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="info(headerStyle,literalStyle)"> 
+
+    
+ <script th:inline="javascript">
+
+  // read lightMode from the environment
+  // data-dark contains the dark color
+  // data-light contains the light color
+
+  function hello() {
+      alert("hello");
+  }
+  
+  function hover() {  
+
+        var e = event.target;  
+        var lightMode = "Dark"; 
+        var darkColor = e.dataset.dark;
+        var lightColor = e.dataset.light;  
+        let color = (lightMode === "Dark") ? darkColor : lightColor;
+        e.style.color = color;
+  }
+
+  
+  function leave() {   
+
+        var e = event.target;    
+        var lightMode = "Dark";
+        var darkColor = e.dataset.dark;
+        var lightColor = e.dataset.light;  
+        let color = (lightMode === "Dark") ? "navajowhite": "blue";
+        e.style.color = color
+  }
+
+
+
+ </script>
+
+ 
+    <style>
+
+
+        
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h3 { font-size: large; margin-left: 40%;  margin-top: 2%; margin-bottom: 2%;  } 
+     p { color: burlywood ; font-family: arial; font-size: large;}
+    li { color: white; font-family: arial; font-size: large;}
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h3 { font-size: x-large; margin-left: 35%; margin-top: 4% ; margin-bottom: 3%;}
+    p { color: burlywood ; font-family: arial; font-size: x-large;}
+    li { color: white; font-family: arial; font-size: x-large;}
+  
+
+}
+
+
+        /* using header style for paragraphs was burleywood */
+    
+    </style>
+    <div class='container'>  
+        <br><br>
+      
+        <div class="row">
+      
+                <h3 th:onmouseenter="hover()" 
+                th:onmouseleave="leave()" 
+                th:data-light="red"
+                th:data-dark="lightgoldenrodyellow"
+                th:style='${headerStyle}'> Information </h3> 
+      
+        </div> <br>
+       
+        <div class="row"> 
+      
+            <p th:onmouseenter="hover()" 
+          th:onmouseleave="leave()" 
+          th:data-light="red"
+          th:data-dark="lightgoldenrodyellow"
+          th:style='${headerStyle}'> Use this app to register as a customer then enter and adjust claims.</p> 
+      
+            <ul >
+              <li> <p th:onmouseenter="hover()" 
+                th:onmouseleave="leave()" 
+                th:data-light="red"
+                th:data-dark="lightskyblue" th:style='${literalStyle}'> Register - Enter customer info : you will be prompted to select a customer
+                   identification number and password. A promotion code will be provided to
+                   allow registeration. </p>
+              </li>
+              <li> <p th:onmouseenter="hover()" 
+                th:onmouseleave="leave()" 
+                th:data-light="red"
+                th:data-dark="lightskyblue" th:style='${literalStyle}'> Update - Revise customer information. </p> </li>
+              
+              <li> <p  th:onmouseenter="hover()" 
+                th:onmouseleave="leave()" 
+                th:data-light="red"
+                th:data-dark="lightskyblue"  th:style='${literalStyle}'> Claim - Enter and submit a claim. You must select a claim type: medical, dental etc. </p> </li>
+           
+           
+           <li> <p th:onmouseenter="hover()" 
+                th:onmouseleave="leave()" 
+                th:data-light="red"
+                th:data-dark="lightskyblue"  th:style='${literalStyle}'> History - Review claim history. An option is provided to adjust a claim with a new one,
+                or pay an existing claim. </p> </li>
+            </ul>
+      
+      </div>
+            
+        <div class='row'> 
+      
+            <p th:onmouseenter="hover()" 
+          th:onmouseleave="leave()" 
+          th:data-light="red"
+          th:data-dark="lightgoldenrodyellow"  th:style='${headerStyle}'> Customization of this display.</p>  
+        </div>
+      
+        <div class='row'>
+      
+            <ul>
+              
+              <li> <p th:onmouseenter="hover()" 
+                th:onmouseleave="leave()" 
+                th:data-light="red"
+                th:data-dark="lightskyblue"    th:style='${literalStyle}'> Clicking on style will change update and claim screen styles. <br>
+                   Available Styles: picture backgorund, solid or outline backgrounds with color link to
+                   change colors. </p>
+              </li>
+              </ul>
+            </div>
+         
+          <div class='row'>
+              
+            <p th:onmouseenter="hover()" 
+                th:onmouseleave="leave()" 
+                th:data-light="red"
+                th:data-dark="lightgoldenrodyellow"   th:style='${headerStyle}'>
+               An administration function is available for authorized individuals. </p>
+          </div>
+      
+          
+          <div class='row'>
+               <ul> 
+                  <li> 
+                      <p th:onmouseenter="hover()" 
+                th:onmouseleave="leave()" 
+                th:data-light="red"
+                th:data-dark="lightskyblue"   th:style='${literalStyle}'> 
+                        Actions include: Password Reset, 
+                        Customer Id Reset and Customer List 
+                        functions are available. </p>
+                  </li>
+                
+                  </ul>
+            </div>
+        
+          </div>
+      
+          <br>
+          <br>
+        
+              
+
+         <a th:href="@{/start}"  style="margin-left: 390px;"  class="btn btn-primary st1 b1"> Return</a> 
+
+ </div>
+
+</div>

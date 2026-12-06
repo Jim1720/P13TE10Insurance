@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+ 
+<!--
+
+https://frontbackend.com/thymeleaf/working-with-forms-in-thymeleaf
+
+https://springhow.com/thymeleaf-form-handling/
+
+-->
+
+
+
+<div th:fragment="plan(headerStyle,literalStyle,messageStyle,message)">  
+
+<style>
+ 
+
+   
+        /* for media q */ 
+
+        /* check the col-xs-5 under this ver of bs should be col-5 or col-xs5 ? */
+
+        @media   (max-width: 1580px)
+        {
+                /* smaller screen */
+                h2 {font-family: Arial; font-size: x-large; margin-left: 45%; margin-top: 1%;}
+                .left { margin-left: 20% }  
+                .lefttop { margin-top: 4%; margin-bottom: 4%; }  /* 32px */
+                .btn { margin-top: 2%;}   
+                .msg { font-size: large; margin-left: 22%}  
+                .lg { font-size: large; font-family: Arial } 
+                
+                .l2 { font-size: larger;} 
+                .l3 { margin-left:30px; color:white;font-size:larger; }
+                .btnleft { margin-left: 35%; }
+
+        
+        }
+        
+        
+        @media   (min-width: 1580px)
+        {
+                /* larger screen */
+                
+                h2 {font-family: Arial; font-size: xx-large; margin-left: 40%; margin-top: 12%; margin-bottom: 1%}
+                .left { margin-left: 35% } 
+                .lefttop { margin-top: 4%; margin-bottom: 4%; }         
+                .btn { margin-top: 3%;}  
+                .msg { font-size: x-large; margin-left: 24%; margin-top: 1%;}
+                .lg { font-size: x-large; font-family: Arial } 
+                
+                .l2 { font-size: x-large;} 
+                .l3 { margin-left:30px; color:white;font-size:x-large; }
+                .btnleft { margin-left: 45%; }
+                
+        
+        }
+ 
+
+</style>
+
+<form  method="post" th:object="${planSelect}"  th:action="@{/plan}"> 
+
+<div  class="container"> 
+
+    <h2 th:style='${headerStyle}' class='h2'>Plan Selection</h2> <br/>
+
+    <div class="row"><br></div>
+
+    <div class="row">
+        <label class="left l2" th:style='${literalStyle}' >Click on a button to select plan:</label>
+    </div>
+
+    <div class="row"><br></div>
+
+    <!-- list plans here -->
+    
+    <div class="row">
+    <div class='col-md-3'></div>
+    <div class="col-md-8">    
+
+        <table class="table">
+            
+            <tbody>
+
+            <tr th:each="plan: ${planSelect.getPlans()}">
+                
+                
+                    <td><button class="l2 btn btn-primary" 
+                            id="planButton" 
+                            th:value="${plan.PlanName}"
+                            th:text="${plan.PlanName}">
+                    </button></td>    
+
+                    <td><text th:style='${literalStyle}'
+                           class="l3"  th:text="${plan.PlanLiteral}">
+                    </text></td> 
+            </tr>  
+
+        </tbody>
+    
+         </table> 
+         </div>
+    </div> 
+  
+    <div class="row"><br></div> 
+         
+    <div>   
+ 
+                     
+                <a th:href="@{/menu}"  class="btnleft lg btn btn-primary st1 b1"> Cancel</a>  
+           
+    </div>  
+  
+    <div class="row"><br></div> 
+               
+    <div class="row">    
+        
+            <div class='col-md-2'></div>
+
+            <div class='col-md-6 msg'
+                 style="font-family:arial;">  
+  
+                 <div th:style='${messageStyle}'> 
+                    <!-- session bean message will override default if set. -->
+                    <div th:unless="${message.equals('')}">
+                        <text class="lg" th:text="${message}"/>
+                    </div>
+                    <div th:if="${message.equals('')}">
+                        <text class="lg">Make your plan selection.</text>
+                    </div>
+                 </div>
+                    
+            </div>
+  
+    </div>
+     
+ 
+
+</div>
+
+       <!-- hidden field -->
+
+       <!-- claim type gets stored here by java script  -->
+       <input style="visibility:hidden" 
+       id="selectedPlan"
+       type="text"
+       th:field="*{selectedPlan}" />
+
+
+</form>
+</html>

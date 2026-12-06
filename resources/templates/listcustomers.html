@@ -1,0 +1,356 @@
+
+  <!DOCTYPE html>
+  <html xmlns:th="http://www.thymeleaf.org">
+  <body>
+  
+  <style>
+  
+
+  /*
+
+     style changes in upgrade November 26
+
+     beans can not be read directly  the controller will provide sectionColor and dataColor
+     depending on light mode ...
+
+     section headers above data use ${sectionColor}
+     data use ${dataColor}
+
+     these will go to white black or blue dodger blue respectively 
+
+*/
+    
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+    
+    .btn { font-size:large; font-family: arial;}
+ 
+    .a1 { margin-top: 35px;  margin-bottom: 35px; }   
+
+    .lg { font-family: arial; font-size: medium; }
+
+    .custpos { margin-top: 25px; }
+
+    a, button { margin-left : 30px; }
+
+     h2 { font-size: large; margin-left: 25%;  margin-top: 2%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+    .lg { font-size: large; font-family: Arial }
+
+    
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    
+    .btn { font-size:x-large; font-family: arial;}
+ 
+    .a1 { margin-top: 35px;  margin-bottom: 35px; }   
+
+    .lg { font-family: arial; font-size: x-large; }
+
+    .custpos { margin-top: 25px; }
+
+    a, button { margin-left : 30px; }
+
+    h2 { font-size: x-large; margin-left: 35%; margin-top: 4% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    .lg { font-size: x-large; font-family: Arial }
+
+}
+ 
+
+  </style>
+  
+ <div th:fragment="listcustomers"> 
+
+    
+<form method="post" th:object="${extendedcustomers}"  th:action="@{/listcustomers}"> 
+
+<div class="container" id="onCustomerList"> 
+
+    <br> 
+    <br> 
+    <br> 
+    
+    <h2 th:style='${headerStyle}'>Customer List</h2> <br> 
+
+    <div th:each=" e : ${extendedcustomers}"> 
+
+              <!-- when pin used : match e.custId with the pinned cust id to show data-->
+              <!-- show: if pincustid = '' or pincustid == thiscustid -->
+
+              <!-- entire data for customer check -->
+              <div id="showEntireCustomerDataDisplay" 
+                   th:if="${@sessionBean.getPinCustId().equals('')||@sessionBean.getPinCustId().equals(e.custId)}">
+           
+               <!-- only show customer data on first record of rows -->
+               <!-- ** cheeck query if no claims are present do we get any records -->
+               <!-- check to see if equals() is the proper way for this tyhmleavf and not ="Yes" -->
+
+              
+               <div id="showCustomerPortionOfData" 
+                    th:if="${e.getShow().equals('Yes')}">
+       
+
+             <div class="row custpos"> 
+                <div th:style="${sectionColorStyle} class="lg col-md-4"> Customer Id: </div>
+                <div th:style="${sectionColorStyle}" class="lg col-md-4"> Name: </div> 
+                <div th:style="${sectionColorStyle}" class="lg col-md-4"> App: </div> 
+              </div>
+              <div class="row">  
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                     th:text="${e.custId}"></div>  
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                     th:text="${e.custFirst}"></div> 
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                      th:text="${e.appId}"></div> 
+              </div>     <!-- end row 1 -->
+         
+ 
+            <div class="row"> 
+               <div th:style="${sectionColorStyle}" class="lg col-md-4"> Email: </div>
+               <div th:style="${sectionColorStyle}" class="lg col-md-4"> Phone: </div> 
+               <div th:style="${sectionColorStyle}" class="lg col-md-4"> Password: </div> 
+             </div>
+             <div class="row">  
+               <div class="lg col-md-4" th:style="${dataColorStyle}"
+                    th:text="${e.custEmail}">  </div>  
+               <div class="lg col-md-4" th:style="${dataColorStyle}"
+                    th:text="${e.custPhone}">  </div> 
+               <div class="lg col-md-4" th:style="${dataColorStyle}"
+                    th:text="${e.custPassword}">   </div> 
+             </div> <!-- end row 2 -->
+            
+
+ 
+            <div class="row"> 
+                 <div th:style="${sectionColorStyle}" class="lg col-md-4"> Address: </div> 
+             </div>
+             <div class="row">  
+                  <div class="lg col-md-4" th:style="${dataColorStyle}"
+                       th:text="${e.custAddr1}"></div>  
+            </div> <!-- end row 3 -- end of customer data -->
+
+            <!-- optional customer stamp data -->
+
+            
+          <div id="showCustomerStamps" 
+               th:if="${@sessionBean.getShowStamps().equals('Yes')}">
+
+
+            <div class="row"> 
+                <div th:style="${sectionColorStyle}" class="lg col-md-4"> Add User: </div>
+                <div th:style="${sectionColorStyle}" class="lg col-md-4"> Add Time: </div> 
+                <div th:style="${sectionColorStyle}" class="lg col-md-4"> App: </div> 
+            </div>
+
+            <div class="row">  
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                     th:text="${e.addUser}"></div>  
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                     th:text="${e.addUserTime}"></div> 
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                      th:text="${e.addApp}"></div> 
+              </div>   
+              
+              <div class="row"> 
+                <div th:style="${sectionColorStyle}" class="lg col-md-4"> Update User: </div>
+                <div th:style="${sectionColorStyle}" class="lg col-md-4"> Time: </div> 
+                <div th:style="${sectionColorStyle}" class="lg col-md-4"> App: </div> 
+            </div>
+
+            <div class="row">  
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                     th:text="${e.updateUser}"></div>  
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                     th:text="${e.updateUserTime}"></div> 
+                <div class="lg col-md-4" th:style="${dataColorStyle}"
+                      th:text="${e.updateApp}"></div> 
+              </div>   
+
+              </div>
+              
+              <!-- end cust stamp row-->
+         
+
+          <!-- button row --> 
+ 
+          <div class="row a1"> 
+            <button    
+               style="margin-left: 10px;" 
+               id="summary"
+               th:value = "summary"
+               class="lg btn btn-primary"> Summary 
+          </button>   
+          
+           <button  
+               th:value = "detail"  
+               id="detail"  
+               class="lg btn btn-primary"> Detail 
+           </button>   
+       
+            <button  
+               th:value = "none"  
+               id="none"
+               class="lg btn btn-primary"> None 
+           </button>   
+        
+            <a th:href="@{/adminaction}"     
+               class="lg btn btn-primary"> Return 
+            </a>   
+          
+            <button   
+               th:value = "stamps" 
+               id="stamps" 
+               th:text="${@sessionBean.getShowStampLit()}"
+               class="lg btn btn-primary">  
+           </button>   
+         
+            <button    
+               th:value = "${e.custId}" 
+               id="pin"
+               th:text="${@sessionBean.getPinLit()}" 
+               class="lg btn btn-primary"> Pin 
+           </button>   
+          
+          </div>
+
+          </div> <!-- showCustomerPortionOfData : includes stamps -->
+
+          <!-- claim data -->
+
+          <!-- when claims present show them -->
+
+          <div id="claimDataPresent"
+               th:if="${e.getClaimsPresent()==true}"> 
+
+
+          <div id="showClaimSummary" 
+               th:if="${@sessionBean.getClaimSummary().equals('Yes')||@sessionBean.getClaimDetail().equals('Yes')}">
+
+               <div class="row"> 
+                    <div th:style="${sectionColorStyle}" class="col-md-4"> Claim Id Number: </div>
+                    <div th:style="${sectionColorStyle}" class="col-md-4"> Patient Name: </div> 
+                    <div th:style="${sectionColorStyle}" class="col-md-4"> Description: </div> 
+               </div>
+
+               <div class="row">  
+                    <div class="col-md-4" th:style="${dataColorStyle}"
+                         th:text="${e.ClaimIdNumber}"></div>  
+                    <div class="col-md-4" th:style="${dataColorStyle}"
+                         th:text="${e.patientFirst}"></div> 
+                    <div class="col-md-4" th:style="${dataColorStyle}"
+                         th:text="${e.ClaimDescription}"></div> 
+                    </div>  
+             
+
+
+              
+          <div id="showClaimsStamps" 
+               th:if="${@sessionBean.getShowStamps().equals('Yes')}">
+
+          <div class="row"> 
+            <div th:style="${sectionColorStyle}" class="col-md-4"> Added By: </div>
+            <div th:style="${sectionColorStyle}" class="col-md-4"> Time: </div> 
+            <div th:style="${sectionColorStyle}" class="col-md-4"> App: </div> 
+        </div>
+
+        <div class="row">  
+            <div class="col-md-4" th:style="${dataColorStyle}"
+                 th:text="${e.cAddUser}"></div>  
+            <div class="col-md-4" th:style="${dataColorStyle}"
+                 th:text="${e.cAddUserTime}"></div> 
+            <div class="col-md-4" th:style="${dataColorStyle}"
+                  th:text="${e.cAddApp}"></div> 
+          </div>   
+
+          
+          <div class="row"> 
+            <div th:style="${sectionColorStyle}" class="col-md-4"> Updated By: </div>
+            <div th:style="${sectionColorStyle}" class="col-md-4"> Time: </div> 
+            <div th:style="${sectionColorStyle}" class="col-md-4"> App: </div> 
+        </div>
+
+          <div class="row">  
+            <div class="col-md-4" th:style="${dataColorStyle}"
+                 th:text="${e.cUpdateUser}"></div>  
+            <div class="col-md-4" th:style="${dataColorStyle}"
+                 th:text="${e.cUpdateUserTime}"></div> 
+            <div class="col-md-4" th:style="${dataColorStyle}"
+                  th:text="${e.cUpdateApp}"></div> 
+          </div>   
+
+          </div> <!-- end claim stamps -->
+
+         </div>  <!-- end summary here -->
+
+          
+
+          <!-- claim detail -->
+
+          <div id="showClaimsDetail" 
+                th:if="${@sessionBean.getClaimDetail().equals('Yes')}">
+
+               <div class="row"> 
+               <div th:style="${sectionColorStyle}" class="col-md-4"> Type/Status: </div> 
+               <div th:style="${sectionColorStyle}" class="col-md-4"> Service: </div> 
+               <div th:style="${sectionColorStyle}" class="col-md-4"> Plan: </div> 
+          </div>
+
+          <div class="row">  
+               <div class="col-md-4" th:style="${dataColorStyle}"
+                    th:text="${e.ClaimType}"></div>   
+               <div class="col-md-4" th:style="${dataColorStyle}"
+                    th:text="${e.Service}"></div> 
+               <div class="col-md-4" th:style="${dataColorStyle}"
+                    th:text="${e.PlanId}"></div> 
+               </div>   
+
+          </div> <!-- end claim detail -->
+
+          
+     </div> <!-- end claims present if   -->
+
+
+
+          <!-- end of claim data -->
+          
+          </div> <!-- end of pinned area control -->
+           
+
+    </div> <!-- end extended loop --> 
+
+    <!-- communication hidden fields -->
+
+    
+<!-- detect which button was used... -->
+<input style="visibility:hidden" 
+id="buttonAction"
+type="text"
+th:field="*{buttonAction}" /> 
+
+<!-- detect pin request  -->
+<input style="visibility:hidden" 
+id="pinCustId"
+type="text"
+th:field="*{pinCustId}" /> 
+
+</div> <!-- container -->
+</form>
+</body>
+</html> 

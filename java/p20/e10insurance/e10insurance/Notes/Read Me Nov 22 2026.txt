@@ -1,0 +1,7 @@
+
+o RestTemplicate will be depricated in later releases
+o had to add suppress warnings
+
+This will need to be recoded in future spring releases
+they said it is sync=blocking 
+

@@ -1,0 +1,13 @@
+
+E10
+
+ fixed email edit to read environment variable
+ built with ms jdk 11 
+ maven required ms jdk 17 
+ * this version moved to production 
+
+
+E20
+
+  changed javax.persistence to jakarta  using prompts
+ * not moved to prod only local copy to test. 

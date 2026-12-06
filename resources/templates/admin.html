@@ -1,0 +1,131 @@
+ 
+ <!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+ 
+ 
+        
+<div th:fragment="admin"> 
+
+
+<style>
+
+
+@media   (max-width: 1580px)
+{
+        /* smaller screen */
+
+        h3 { font-size: large; margin-left: 40%; margin-bottom: 2%; margin-top: 8%; }
+
+        .left { margin-left: 30% }  
+        .top { margin-top: 4%; margin-bottom: 4%; }
+
+        .para { font-size: large;}  
+        .lg { font-size: large; font-family: Arial }
+
+}
+
+
+@media   (min-width: 1580px)
+{
+        /* larger screen */ 
+
+        h3 { font-size: x-large; margin-left: 35%;  margin-bottom: 4%; margin-top: 12%;}
+
+
+        .left { margin-left: 20% } 
+        .top { margin-top: 4%; margin-bottom: 4%; } 
+        
+        .lg { font-size: x-large; font-family: Arial }
+
+}
+
+
+
+
+</style>
+
+        
+<form method="post" th:object="${adminparm}"  th:action="@{/admin}"> 
+ 
+ <div class="container">  
+   
+
+    
+   <h3 th:style='${headerStyle}'>Administrator</h3>  
+    
+  
+    <div class="row"><br></div>
+    
+    <div class="row"><br></div>
+  
+            
+    <div class="row"> 
+  
+            <div class='col-md-4'></div>
+  
+            <div class='col-md-4'> 
+  
+                    <label th:style='${labelStyle}' for='admId' class="lg st1 control-label">Admin Id:</label> <br>
+                    <input th:style='${textStyle}' type='text' class="lg st1 form-control" th:field="*{adminid}"><br><br>
+  
+                    <label th:style='${labelStyle}' for="admPassword" class="lg st1 control-label">Password:</label> <br>
+                    <input th:style='${textStyle}' type='password' class="lg st1 form-control" th:field="*{adminpassword}"><br>
+  
+            </div>
+    </div> 
+     
+    
+    <div class="row"><br></div>
+    
+    <div class="row">  
+  
+  
+            <div class='col-md-4'></div>
+  
+            <div class='col-md-2'> 
+   
+                    <button type="submit" class="lg st1 b1 btn btn-primary st1">Sign In</button> 
+                     
+            </div> 
+  
+    </div>
+  
+    <div class="row"><br></div>
+     
+    <div class="row"> 
+  
+            <div class='col-md-4'></div>
+    
+            <div class='col-md-6 message'
+                 style="color:burlywood;font-family:arial;font-size:large;">  
+  
+                 <div th:style='${messageStyle}'> 
+                        <!-- session bean message will override default if set. - 
+                        park -- 
+                        <div th:unless="${@sessionBean.GetMessage().equals('')}">
+                        <text class="lg" th:text="${@sessionBean.GetMessage()}"/>
+                        </div>
+                        <div class="lg" th:if="${@sessionBean.GetMessage().equals('')}">
+                        <text>Enter Administrator Id and Password to sign in.</text>
+                        </div> -->
+
+                        <div>
+                        <text class="lg" th:text="${message}"/>
+                        </div>
+
+
+                 </div>
+                    
+            </div>
+  
+    </div>
+   
+   
+  
+  </div> 
+
+  </form>
+
+  </div>
+  
+  

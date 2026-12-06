@@ -1,0 +1,37 @@
+
+
+1. turn of auth check in register so
+   screen shows up
+
+2. fix compile errors
+
+    a.
+
+3. http Header fix
+
+  ** make sure the right import is in or HttpHeaders is undefined:
+
+            // header correction : 
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.TEXT_PLAIN);
+            // end
+
+4. autowire changes
+   a. constructors must set up objects
+   b. each bean autowired must have 1 constructor or if >1 one must be noted as autowired   
+      i. fixed a problem with session bean it had 2 and was nullified
+         fix: join code so 1 constructor is used
+
+ 5. thymleaf using ~{aaa} for link replacement : warning messages
+
+ 6. have to pass controller variable to links.htm like this:
+
+    th:replace="~{aaaa} :: ${var1} , ${var2}" 
+
+  7. controllers have to add all variables to model
+  8. layout must pass all variables to screen
+  9. screen fragments must list all variable values on the list
+
+  
+
+    

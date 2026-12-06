@@ -1,0 +1,629 @@
+ 
+ <!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+
+ 
+<div th:fragment="history(headerStyle,detailStyle,isActUsed,actionCount,
+                  actionClaimIdOne,
+                  actionClaimIdTwo,
+                  actionLiteralOne,
+                  actionLiteralTwo,
+                  isStayUsed,
+                  isStayOnString,
+                  stayOnLiteral,
+                  isFocusUsed,
+                  isFocusOnString,
+                  focusOnLiteral,
+                  isNavUsed,
+                  message)">
+
+ <style>
+
+    .a1 { margin-top: 15px; } 
+     
+    .p10 { margin-left: 15px; }
+
+     .a4 { margin-top : 7% }
+    
+
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h3 { font-size: large; margin-left: 25%;  margin-top: 2%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+   
+
+    .lg { font-family: arial; font-size: large;}
+
+    
+    /* use only in stay button for jquery in claim page js*/
+    /* jqueyr replces buttons based on class */
+    .g4stay { font-family: arial; font-size: large;}
+    .g4focus { font-family: arial; font-size: large;}
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h3 { font-size: x-large; margin-left: 35%; margin-top: 4% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    
+    .lg { font-family: arial; font-size: x-large;}
+
+    
+    /* use only in stay button for jquery in claim page js*/
+    /* jqueyr replces buttons based on class */
+    .g4stay { font-family: arial; font-size: x-large;}
+    .g4focus { font-family: arial; font-size: x-large;}
+
+}
+
+ </style>
+ 
+
+<form method="post" th:object="${history}"  th:action="@{/history}">  
+<div class="d60 container" id="onHistory">  
+<br>  
+<h2 class='starttitle'>Claim History Screen</h2>    
+
+<div class="row" style="margin-top:20px" id="onHistory"></div>
+ 
+ 
+<div th:each="claim, stats: ${history.getHistoryClaims()}">  
+    
+<!-- navigation locations -->
+<div id="top" th:if="${stats.first}"></div> 
+<div id="mid" th:if="${stats.count == stats.size/2}"></div>
+<div id="bottom" th:if="${stats.last}"></div>  
+
+<!-- activity locations -->
+<div id="act1" th:if="${isActUsed.equals(true) 
+    &&
+    actionCount >= 1
+    &&
+    claim.ClaimIdNumber==actionClaimIdOne}"></div>
+
+
+<div id="act2" th:if="${isActUsed.equals(true)  
+    &&
+    actionCount == 2
+    &&
+    claim.ClaimIdNumber==actionClaimIdTwo}"></div>  
+ 
+<!-- provide spacing for Pay and Payment actions -->
+<div class="row" 
+     id="FromPay"
+     th:if="${claim.getFocused().equals('P')}"> 
+
+     <br />
+     <br />
+     <br /> 
+
+</div> 
+
+<!-- claim data -->
+<div class="row a4">
+    <!-- div class="lg col-md-3" th:style="${sectionHeaderStyle}">  Claim Id Number:</div-->
+ 
+
+    <div id="focus"
+         th:if="${claim.getFocused().equals('F')}" 
+         th:value="${claim.ClaimIdNumber}"
+         class="lg a4 col-md-3" 
+         th:style="${sectionHeaderStyle}"> 
+         Claim Id Number:
+    </div> 
+
+    <div id="normal"
+        th:if="${claim.getFocused().equals('P')}"  
+        class="lg a4 col-md-3" 
+        th:style="${sectionHeaderStyle}"> 
+        Claim Id Number:
+    </div> 
+
+    <div class="lg a4 col-md-3" th:style="${sectionHeaderStyle}">  Claim Status:</div>
+    <div class="lg a4 col-md-3" th:style="${sectionHeaderStyle}">  Claim Type: </div>
+    <div class="lg a4 col-md-3" th:style="${sectionHeaderStyle}">  Sequence: </div> 
+</div> 
+
+<div class="row">
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.getClaimIdNumber}"> </div>  
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.getClaimStatus}"> </div> 
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:switch="${claim.ClaimType}">
+        <div th:case="m">
+            Medical
+        </div>
+        <div th:case="d">
+            Dental
+        </div>
+        <div th:case="v">
+            Vision
+        </div>
+        <div th:case="x">
+            Drug
+        </div>
+    </div> 
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${stats.count} + ' of ' + ${stats.size}"></div> 
+</div>
+
+<div class="row a1">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Patient:</div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Service: </div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Clinic: </div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Doctor:</div>
+</div> 
+
+<div class="row">
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.getNames()}"> </div> 
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}'th:text="${claim.Service}">   </div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.Clinic}">    </div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.Physician}">    </div>
+</div> 
+
+
+<div class="row a1">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Procedure:</div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Diagnosis: </div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Total Charge: </div>  
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Plan: </div> 
+</div> 
+
+
+<div class="row">
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.Procedure1}">   </div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.Diagnosis1}">   </div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.TotalCharge}">  </div>  
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.PlanId}"></div>  
+</div> 
+
+
+<div class="row a1">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Description:</div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Covered: </div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Balance Owed: </div> 
+</div>  
+
+<div class="row">
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.ClaimDescription}"></div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.CoveredAmount}"></div> 
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.BalanceOwed}"></div> 
+</div> 
+
+<!-- claim type fields: medical, dental, etc. --> 
+
+<div class="row a1"  th:if="${claim.isMedicalClaim}">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Confined:</div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.DateConfine}">  </div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Released: </div>  
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.DateRelease}"></div> 
+</div>  
+
+<div class="row a1" th:if="${claim.isDentalClaim}">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Tooth Number:</div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.ToothNumber}">  </div>
+</div> 
+
+<div class="row a1" th:if="${claim.isVisionClaim}">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Vision Materials:</div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.Eyeware}">  </div>
+</div> 
+
+<div class="row a1" th:if="${claim.isDrugClaim}">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Drug Name:</div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.DrugName}">  </div>
+</div>
+
+<!-- end type fields  -->
+
+<!-- adjusted line --> 
+
+<div class="row a1"  th:if="${claim.ClaimStatus.trim()=='Adjusted'}">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Claim Adjusted by:</div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.AdjustingClaimId}">  </div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Adjustment Date: </div>  
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.AdjustedDate}"></div> 
+</div>  
+
+<!-- adjustment line -->
+
+<div class="row a1"  th:if="${claim.ClaimStatus.trim()=='Adjustment'}">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Adjusted Claim:</div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.AdjustedClaimId}">  </div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Adjusted Date: </div>  
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.DateAdded}"></div> 
+</div>  
+
+
+<!-- claim paid line --> 
+
+<div class="row a1"   th:if="${claim.ClaimStatus.trim()=='Paid'}">
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'> Payment Amount:</div>
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.PaymentAmount}">  </div>
+    <div class="lg col-md-3" th:style='${sectionHeaderStyle}'>  Payment Date: </div>  
+    <div class="lg col-md-3" th:style='${sectionDetailStyle}' th:text="${claim.PaymentDate}"></div> 
+</div>
+
+<!-- button row --> 
+<!--
+    ref:
+    https://stackoverflow.com/questions/4667979/whats-standard-behavior-when-button-element-is-clicked-will-it-submit-the-fo
+
+-->
+
+<div class="row a1">
+     <a th:href="@{/menu}"  
+         th:style="${historyButtonStyleAqua}"
+         class="lg g5new btn btn-primary-outline st1a"> Menu </a>  
+
+     <!-- g4stay, f4focus used for .lg and javascript to replce buttons -->
+     
+     <button  
+       th:if="${@historyOperationBean.isStayUsed().equals(true)}"  
+       th:style="${historyButtonStyleLightGreen}"
+       class="g4stay btn btn-primary-outline st1a"   
+       id="StayButton"  
+       type="button" 
+      
+       th:value="${isStayOnString}"
+       th:text="${stayOnLiteral}"> 
+    </button>
+ 
+     <button  
+        th:if="${isFocusUsed.equals(true)}" 
+        th:style="${historyButtonStyleGold}"
+        class="g4focus btn btn-primary-outline st1a"   
+        id="FocusButton"  
+        onclick="toggleFocus()"
+        th:value="${isFocusOnString}"
+        th:text="${focusOnLiteral}">
+    </button> 
+    
+    <a th:href="@{/claim}"  
+       th:style="${historyButtonStyleAqua}"
+       class="lg btn btn-primary-outline st1a p10"> Claim </a>  
+
+     <!-- adjustment button --> 
+     <!-- values do not show but are used by java script to pass controller actions -->
+     <button  
+        th:if="${claim.ClaimStatus.trim()!='Adjusted' 
+        && 
+        claim.ClaimStatus.trim()!='Paid'}" 
+        th:style="${historyButtonStyleGold}"
+        class="lg btn btn-primary-outline st1a" 
+        id="adjust" 
+        th:value="'Adjust' + ${claim.ClaimIdNumber}">  
+        Adjust  
+    </button> 
+    
+    <!-- copy button -->
+    <button   
+        class="lg btn btn-primary-outline st1a" 
+        th:style="${historyButtonStyleAqua}"
+        id="copy"  
+        th:value="'Copy' + ${claim.ClaimIdNumber}">
+        Copy  
+    </button>
+
+    <!-- pay button -->
+    <!-- removed paid restriction allow multiple payments -->
+    <button  
+        th:if="${claim.ClaimStatus.trim()!='Adjusted'}" 
+        th:style="${historyButtonStyleLightGreen}"
+        class="lg btn btn-primary-outline st1a"
+        id="pay"  
+        th:value="'Pay' + ${claim.ClaimIdNumber} + 'Bal' + ${claim.BalanceOwed}">
+        Pay  
+    </button>
+
+     <!-- payments button -->
+    <!-- removed paid restriction allow multiple payments -->
+    <button  
+        th:if="${claim.ClaimStatus.trim()=='Paid'}" 
+        th:style="${historyButtonStyleGold}"
+        class="lg btn btn-primary-outline st1a"
+        id="payments"  
+        th:value="'Payments' + ${claim.ClaimIdNumber}">
+        Payments 
+    </button>
+    <!-- top mid bottom -->
+
+    <a  
+    th:if="${isNavUsed.equals(true)}"   
+    th:style="${historyButtonStyleLightGreen}"
+    class="lg btn btn-primary-outline st1a" 
+    href="history#top"
+    id="topButton">  
+    Top
+    </a>
+
+    <a  
+    th:if="${isNavUsed.equals(true)}"   
+    th:style="${historyButtonStyleBurleywood}"
+    class="lg g4mid btn btn-primary-outline st1a" 
+    href="history#mid"
+    id="midButton">  
+    Mid
+   </a>
+
+    <a  
+    th:if="${isNavUsed.equals(true)}"   
+    th:style="${historyButtonStyleLightCoral}"
+    class="lg g4bot btn btn-primary-outline st1a" 
+    href="history#bottom"
+    id="bottomButton">  
+    Bottom
+    </a>
+
+    <!-- act1 and act2 -->
+
+    <a  href="history#act1"
+    th:if="${isActUsed.equals(true) 
+           &&
+           actionCount>0}"  
+    th:style="${historyButtonStyleBurleywood}"
+    class="lg g5act1 btn btn-primary-outline st1a" 
+    id="act1Button">
+        <text th:text="${actionLiteralOne}"></text> 
+    </a>  
+
+    <a  href="history#act2"
+    th:if="${isActUsed.equals(true)  
+           &&
+           actionCount>1}"   
+    th:style="${historyButtonStyleBurleywood}" 
+    class="lg g5act2 btn btn-primary-outline st1a" 
+    id="act2Button">  
+        <text th:text="${actionLiteralTwo}"></text> 
+    </a>
+
+
+
+    <!-- end buttons -->
+</div>
+
+
+<!-- end button row -->
+
+</div> <!-- end claim loop --> 
+
+<br/> 
+
+<div th:style='${sectionHeaderStyle}' class="row" form-control>
+    <span style='color:burlywood'>
+
+        <!-- session bean message will override default if set. -->
+        <div th:unless="${message.equals('')}">
+               <text class="lg" th:text="${message}"/>
+        </div>
+        <div th:if="${message.equals('')}">
+                <text class="lg">Claim history display.</text>
+        </div>
+    </span>
+</div>  
+
+ 
+
+</div> <!-- end container --> 
+
+<!-- detect which button was used... Pay, Adjust, Stay or Focus... -->
+<input style="visibility:hidden" 
+id="buttonAction"
+type="text"
+th:field="*{buttonAction}" />
+
+
+<!-- submit javascript put adjusted claim id here  -->
+<input style="visibility:hidden" 
+id="adjustedClaimId"
+type="text"
+th:field="*{adjustedClaimId}" /> 
+
+
+
+<!-- submit javascript put copy claim id here  -->
+<input style="visibility:hidden" 
+id="copyClaimId"
+type="text"
+th:field="*{copyClaimId}" /> 
+
+<!-- submit javascript put pay claim id here -->
+<input style="visibility:hidden" 
+id="payClaimId"
+type="text"
+th:field="*{payClaimId}" />
+
+
+<!--  submit javascript put payment amount  here -->
+<input style="visibility:hidden" 
+id="paymentAmount"
+type="text"
+th:field="*{paymentAmount}" />   
+
+
+<!--  submit javascript put payment amount  here -->
+<input style="visibility:hidden" 
+id="balanceOwed"
+type="text"
+th:field="*{balanceOwed}" />   
+ 
+
+<!--  submit javascript put payment amount  here -->
+<input style="visibility:hidden" 
+id="paymentsClaimId"
+type="text"
+th:field="*{paymentsClaimId}" />   
+
+</form>  <!-- end form --> 
+
+<script th:inline = "javascript">
+
+    function toggleStay(event) {
+ 
+       /* turned off - claimpage.js handles this */
+
+        try {
+
+        /* update settings, then restore missing form info, then finally update button */
+
+        var stayButtonElement = document.getElementById("StayButton");
+        var buttonValue = stayButtonElement.value;
+        var newStayValue = buttonValue.indexOf("On") > -1 ? "Stay Off" : "Stay On";  
+        var newToggleValue = buttonValue.indexOf("On") > -1 ? "Off" : "On"; 
+        /* ------------------------------------------------------- */ 
+        // we know stay is used if we get here so we do not need the th:if;
+        // we do not need stay literal since we set it here
+        // thus, the bean th:if and th:text are only used for the
+        // button when first displayed. 
+        
+        // warning: all history click handlers should return false
+        // to prevent default browser actions. 
+
+           
+        /* after form reset to restore data update button */
+        /* ------------------------------------------------------- */
+        var newStayButton = 
+        '<button '  +   
+           ' class="g4stay btn btn-primary-outline st1a" '  +
+           ' id="StayButton" ' +
+           ' onclick="toggleStay()" ' + 
+           ' value="' + newToggleValue +  '" >' +
+             newStayValue
+        '</button>"';
+        /* -------------------------------------------------------- */ 
+        $('.g4stay').replaceWith(newStayButton);
+
+        /* ------------------------------------------------------------ */
+        /* prevent default browser action by returning false so
+        /* event is handled completely by java script 
+        /* ------------------------------------------------------------ */ 
+
+        updateSettings("stay", newToggleValue); 
+
+        return false; /* <=== prevent browser from doing anything. */
+
+        }
+        catch (error) {
+
+            console.log(`history ToggleStay: error ${error}`)
+        }
+
+       
+        return false;
+
+    }
+
+      function toggleFocus() {
+
+       
+
+        // we know stay is used if we get here so we do not need the th:if;
+        // we do not need stay literal since we set it here
+        // thus, the bean th:if and th:text are only used for the
+        // button when first displayed. 
+        
+        // warning: all history click handlers should return false
+        // to prevent default browser actions. 
+
+        debugger; 
+
+        try {
+        
+        var focusButtonElement = document.getElementById("FocusButton");
+        var buttonValue = focusButtonElement.value; 
+        var newFocusValue = buttonValue.indexOf("On") > -1 ? "Focus Off" : "Focus On";  
+        var newToggleValue = buttonValue.indexOf("On") > -1 ? "Off" : "On"; 
+        /* ------------------------------------------------------- */
+        var newFocusButton = 
+        '<button '  +   
+           ' class="g4focus btn btn-primary-outline st1a" '  +
+           ' id="FocusButton" ' +
+           ' onclick="toggleFocus()" ' + 
+           ' value="' + newToggleValue +  '" >' +
+             newFocusValue
+        '</button>"';
+        /* -------------------------------------------------------- */ 
+        $('.g4focus').replaceWith(newFocusButton);
+
+        /* ------------------------------------------------------------ */
+        /* prevent default browser action by returning false so
+        /* event is handled completely by java script 
+        /* ------------------------------------------------------------ */
+
+        updateSettings("focus", newToggleValue);  
+
+        return false; /* <=== prevent browser from doing anything. */
+    }
+    catch (error) {
+
+        console.log(`history ToggleFocus: error ${error}`)
+    }
+    }
+ 
+    
+function updateSettings(button, newToggleValue) {
+
+            /* store settigns in bean for next screen load initial values of 
+               the buttons. */
+
+            debugger;
+
+            try {
+ 
+            var base = location.origin;
+
+            var url = base + "/settings?name=" + button + "&state=" + newToggleValue;
+
+            //console.log("ajax url: " + url);
+
+                    $.ajax({
+
+                        type: "GET",
+                        url: url,
+                        async: true,  
+                        contentType: "string",   // send type 
+                        dataType:    "text",     // return type
+                        success: function() {
+
+                            // console.log("ajax ok result");
+                        },
+                        error: function(Error) {
+
+                            console.log("ajax error function: ");
+                            for(let p in Error) {
+
+                                console.log(p + " : " + Error[p]);
+
+                            }
+                        } 
+                    }); 
+
+            } catch(Error) { 
+
+                console.log("ajax failure catcher  : " + Error); 
+                console.log("ajax error function: ");
+                for(let p in Error) {
+
+                    console.log(p + " : " + Error[p]);
+
+                }
+
+            }  
+  }
+
+</script>
+</body>
+</html>
+    
+    

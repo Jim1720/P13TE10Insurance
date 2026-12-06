@@ -1,0 +1,20 @@
+
+March 26 2023 notes
+
+
+1. local work use the JDK 11 to avoid missing rest template error.
+2. when building maven use JDK 17
+
+3. changes:
+
+   start - use navajo white
+   add claim copy
+   adjusted claim id and adjustement date (claim add date) missing on
+      hist line for adjustment
+
+3a. initializer use JDK 11
+3b. POM use JDK 17
+
+
+4. production had issues
+   with token time stamp error on claim add 

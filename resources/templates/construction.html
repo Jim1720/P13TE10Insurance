@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"> 
+
+
+
+<div th:fragment="construction"> 
+
+ <style>
+   .para { font-size: large;} 
+
+   .lg { font-size: large; font-family: arial }
+
+ </style>
+
+<div class='container'>  
+ <br><br>
+ <br>
+ 
+ <div style="margin-left: 30%; margin-top: 10%">
+
+         <h3 th:style='${@lightBean.getHeaderStyle()}' > Construction </h3> 
+
+ </div> <br>
+
+  
+ <div style="margin-left: 30%"> 
+
+    <p th:style='${@lightBean.getLabelStyle()}' class="lg">
+
+            This screen is under construction
+
+    </p>
+
+</div>
+      
+   
+ 
+<a style="margin-left: 30%; margin-top: 25px;" th:href="@{/adminaction}"  
+   class="btn btn-primary st1 b1"> Return</a>
+
+ </div>
+      

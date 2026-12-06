@@ -1,0 +1,395 @@
+ 
+ <!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org"> 
+
+<div th:fragment="claim(styleClass,haveColors,userColor,labelColor,
+      headerColor,messageColor,textStyle,messageStyle,message)">  
+        
+<style> 
+        /* for media q */ 
+
+        /* check the col-xs-5 under this ver of bs should be col-5 or col-xs5 ? */
+
+        @media   (max-width: 1580px)
+        {
+                /* smaller screen */
+                h2 {font-family: Arial; font-size: x-large; margin-left: 45%; margin-top: 1%;}
+                .left { margin-left: 20% }  
+                .lefttop { margin-top: 4%; margin-bottom: 4%; }  /* 32px */
+                .btn { margin-top: 2%;}   
+                .msg { font-size: large; margin-left: 22%}  
+                .lg { font-size: large; font-family: Arial }
+
+                        
+        /* only for alignment */
+
+        .bg-style {
+        
+        margin-left: var(--margin-left);  
+        padding: 10px 40px 10px 40px
+        }
+                
+        .bg-image { margin-left: var(--margin-left);  
+        margin-top: 10px;
+        padding: 10px 40px 10px 40px;
+        background-image : url('../../images/road.jpg');  background-size: 100% 100% }
+
+        /* these two classes use css variable */
+
+        .bg-outline { width: 1150px; margin-left: var(--margin-left); border-style: solid; border-width: 1px; 
+        margin-top: 10p;
+        border-color: var(--user-color);
+        padding: 10px 40px 10px 40px  }
+
+        .bg-solid { width: 1150px; margin-left: var(--margin-left); background-color : var(--user-color);
+                margin-top: 1-px;
+                padding: 10px 40px 10px 40px  }
+        
+        }
+        
+        
+        @media   (min-width: 1580px)
+        {
+                /* larger screen */
+                
+                h2 {font-family: Arial; font-size: xx-large; margin-left: 40%; margin-top: 2%; margin-bottom: 1%}
+                .left { margin-left: 5% } 
+                .lefttop { margin-top: 4%; margin-bottom: 4%; }         
+                .btn { margin-top: 1%;}  
+                .msg { font-size: x-large; margin-left: 24%; margin-top: 2%;}
+                .lg { font-size: x-large; font-family: Arial }
+
+                        
+        /* only for alignment */
+
+        .bg-style {
+        
+        margin-left: var(--margin-left);  
+        padding: 10px 40px 10px 40px
+        }
+                
+        .bg-image { margin-left: var(--margin-left);  
+        margin-top: 10px;
+        padding: 10px 40px 10px 40px;
+        background-image : url('../../images/road.jpg');  background-size: 100% 100% }
+
+        /* these two classes use css variable */
+
+        .bg-outline { width: 1250px; margin-left: var(--margin-left); border-style: solid; border-width: 1px; 
+        margin-top: 10p;
+        border-color: var(--user-color);
+        padding: 10px 40px 10px 40px  }
+
+        .bg-solid { width: 1250px; margin-left: var(--margin-left); background-color : var(--user-color);
+                margin-top: 1-px;
+                padding: 10px 40px 10px 40px  }
+                        
+        
+        }
+
+</style>
+ 
+
+<div class="container">   
+
+        
+<div id="link-adjust" style="margin: 90px">
+        
+</div>
+
+<div name="centerStyles" class="centerclaimstyles">  
+<div name="addStyles" id="FormStyleClass"  th:class="${styleClass}">
+
+<form method="post" th:object="${claim}"  th:action="@{/claim}">   
+  
+<div id="haveColors"  th:data-color="${haveColors}"></div>
+
+<!-- java script claimpage.js reads colors to set css variables for outline solid color  settings.-->
+<div id="userColor"   th:data-color="${userColor}"></div>
+<div id="labelColor"  th:data-color="${labelColor}"></div> 
+<div id="headerColor" th:data-color="${headerColor}"></div>  
+<div id="messageColor" th:data-color="${messageColor}"></div>  
+ 
+    
+    <h2 style='color: var(--h-color)'>File <th:text="${titleType}"></th:text> Claim</h2><br>
+    
+    <div class="row" id="row300">
+
+          <!-- this row contains buttons and form -->
+          <!-- buttons first column of row -->
+
+          <div class="col-2 lefttop"> 
+
+                <!-- first column of row: buttons -->
+                <!-- dt('m') displays medical fields : d,v,x for other types -->
+                <!-- click methods on deselected type buttons will change the type to that selection -->
+
+                <div id="typebuttons" name="typebuttons" class="list-group">
+
+                   <!-- java script puts buttons in here ... -->
+
+                </div>
+
+            </div>
+     
+        <div class="col"> 
+            
+            <div class="form-group row">  
+                    <div class="col">     
+                            <label class="lg control-label2 st1 blue">First Name:</label> 
+                            <br><input th:style='${textStyle}' type="text" class="lg form-control st1 blue" th:field="*{PatientFirst}"
+                            placeholder="Patient First"> 
+                    </div> 
+                    <div class="col">   
+                        <label class="lg control-label2 st1 blue">Last Name:</label>   
+                        <br><input th:style='${textStyle}' type="text" class="lg form-control st1 blue" th:field="*{PatientLast}"
+                        placeholder="Patient Last">   
+                    </div>  
+                    <div class="col">  
+                        <label class="lg control-label2 st1 blue">Description:</label>  
+                        <br><input th:style='${textStyle}' type="text" class="lg form-control st1 blue" th:field="*{ClaimDescription}"
+                        placeholder="Claim Description">  
+                    </div>        
+            </div> 
+                
+            <div class="form-group row" >  
+                    <div class="col">    
+                            <label class="lg control-label2 st1 blue">Procedure:</label>  
+                            <br><input th:style='${textStyle}' type="text" class="lg form-control st1 blue" th:field="*{Procedure1}"
+                            placeholder="Procedure Code">  
+                    </div> 
+                    <div class="col">     
+                            <label class="lg control-label2 st1 blue">Diagnosis:</label>  
+                            <br><input th:style='${textStyle}'  type="text" class="lg form-control st1 blue" th:field="*{Diagnosis1}"
+                            placeholder="Diagnosis Code">  
+                    </div> 
+
+                    <!-- service field -->   
+
+                   <!-- service option selection -->
+
+                   <!-- depending on claim type selected one of four selects will be shown
+                        and or hidden by claim type 
+                        The code: will show first in list for new claims and
+                        pick the current service when adjustment is shown 
+                        if the same claim type is displayed , until changed for that type.
+                        example: med exam if first will show for medical claims 
+                        if opreation is selected on new med claim it will show on
+                        adj until changd on a med claim to med exam which will show if med
+                        type contiues to be selected. 
+                   -->
+                    
+                   <!-- code must set selected values for each of the four type for 
+                        initial display: 1st if new, current if adjustment.
+                        
+                   -->
+
+                   
+                   <div class="col"> 
+
+                   <div id="mdiv"> 
+
+                   <!-- labels needs for may have to group in divs. -->
+                   <label id="mlab" for="medselected" class="lg control-label2 st1 blue" >
+                               Medical Service:</label> <br>
+                   
+                   <select  id="medselected" name="medselected" class="lg form-select st1"
+                            th:style='${textStyle}'
+                            style="height: 42px;">
+ 
+                        <option th:each="service : ${claim.medservices}" 
+                                th:value="${service}"
+                                th:text=${service}
+                                th:selected="${service==medselecteed}">
+                               
+                        </option> 
+
+                   </select> 
+                   </div>
+                  
+                   <div id="ddiv">
+                         
+                   <label id="dlab" for="denselected" class="lg control-label2 st1 blue" >
+                        Dental Service:</label> <br>
+                
+                   <select  id="denselected" name="denselected" class="lg form-select st1"   
+                            th:style='${textStyle}'
+                            style="color:blue;height: 42px;">
+
+                        <option th:each="service : ${claim.denservices}"
+                                th:value="${service}"
+                                th:text="${service}"
+                                th:selected="${service==denselected}">
+                                
+                        </option> 
+
+                   </select> 
+                   </div>
+                    
+                   <div id="vdiv">
+                   <label id="vlab" for="visselected" class="lg control-label2 st1 blue" >
+                        Vision Service:</label> <br>
+                 
+                   <select  id="visselected" name="visselected" class="lg form-select st1"  
+                            th:style='${textStyle}'
+                            style="color:blue;height: 42px;">
+
+                        <option th:each="service : ${claim.visservices}"
+                                th:value="${service}"
+                                th:text="${service}"
+                                th:selected="${service==visselected}">
+                                
+                        </option> 
+
+                   </select> 
+                   </div>
+                   
+                   <div id="xdiv">
+                   <label id="xlab" for="drgselected" class="lg control-label2 st1 blue" >
+                        Drug Service:</label> <br>
+
+                   <select  id="drgselected" name="drgselected" class="lg form-select st1"  
+                            th:style='${textStyle}'
+                            style="color:blue;height: 42px;">
+
+                        <option th:each="service : ${claim.drgservices}"
+                                th:value="${service}"
+                                th:text="${service}"
+                                th:selected="${service==drgselected}">
+                                
+                        </option> 
+
+                   </select> 
+                   </div>
+                  
+                   </div> <!-- end col -->
+
+              </div> <!-- end row -->
+
+            <div class="form-group row" >       
+                    <div class="col">       
+                            <label class="lg control-label2 st1 blue">Physician:</label> 
+                            <br><input th:style='${textStyle}' type="text" class="lg form-control st1 blue" th:field="*{Physician}"
+                            placeholder="Physician">  
+                    </div> 
+                    <div class="col">     
+                            <label class="lg control-label2 st1 blue">Clinic:</label>   
+                            <br><input th:style='${textStyle}' type="text" class="lg form-control st1 blue" th:field="*{Clinic}"
+                            placeholder="Clinic">  
+                    </div>    
+                    <div class="col">       
+                            <label class="lg control-label2 st1 blue">Service Date:</label> 
+                            <br><input th:style='${textStyle}'  type="text" class="lg form-control st1 blue" th:field="*{DateService}"
+                            placeholder="Date of Service">  
+                    </div>    
+            </div> 
+
+            <!-- Type fields area changed by claimpage.js to display or hide -->
+
+            <div id="typefields" name="typefields"> 
+                        
+                <div id="am">
+
+               
+                        <div class="form-group row">
+
+                                <div class="col">       
+                                        <label  id="c1" class="lg control-label2 st1 blue">Confine Date:</label> 
+                                        <br><input th:style='${textStyle}' id="c2" type="text" class="lg form-control st1 blue" th:field="*{DateConfine}"
+                                        placeholder="Date Confine">  
+                                </div> 
+                                <div class="col">   
+                                        <label id="r1" class="lg control-label2 st1 blue">Release Date:</label>  
+                                        <br><input th:style='${textStyle}' id="r2" type="text" class="lg form-control st1 blue" th:field="*{DateRelease}"
+                                        placeholder="Date Release"> 
+                                </div>  
+                        
+                       </div>
+                </div> 
+
+                <div id="dm">
+
+                        <div class="form-group row">
+
+                       
+                                <div class="col">       
+                                        <label id="t1" class="lg control-label2 st1 blue">Tooth Number:</label> 
+                                        <br><input th:style='${textStyle}' id="t2" type="text" class="lg form-control st1 blue" th:field="*{ToothNumber}"
+                                        placeholder="Tooth Number">  
+                                </div>  
+
+                       </div>
+                </div> 
+
+                <div  id="vm"> 
+
+                        <div class="form-group row">
+
+                                <div class="col">       
+                                        <label  id="e1" class="lg control-label2 st1 blue">Vision Materials:</label> 
+                                        <br><input 
+                                        th:style='${textStyle}' id="e2" type="text" class="lg form-control st1 blue" th:field="*{Eyeware}"
+                                        placeholder="Eyeware">  
+                                </div>  
+
+                        </div>
+                </div> 
+
+                <div id="xm">  
+
+                        <div class="form-group row"> 
+                        
+                                <div class="col">       
+                                        <label id="a1" class="lg control-label2 st1 blue">Pharmaceutical:</label> 
+                                        <br><input th:style='${textStyle}' id="a2" type="text" class="lg form-control st1 blue" th:field="*{DrugName}"
+                                        placeholder="Drug Name">  
+                                </div>  
+
+                        </div>
+                </div> 
+                
+            </div> <!-- end type fields -->
+                
+         
+
+            <div class="row btn">   
+
+                        <button id="submit" type="submit" class="lg btn btn-primary st1">
+                                Add Claim
+                        </button> 
+                        <a th:href="@{/menu}" class="lg btn btn-primary st1 a11"> Menu </a>
+                        <a th:href="@{/history}" class="lg btn btn-primary st1 a11"> History </a> 
+            </div> 
+
+            <div th:style='${@lightBean.getMessageStyle()}'> 
+                <br />
+                <text style="margin-left:20px;"
+                      class="lg b1 msg1" th:text="${message}"></text>  
+           </div>
+
+              <!-- claim type gets stored here by java script  -->
+              <input style="visibility:hidden" 
+                     id="hiddenType"
+                     type="text"
+                     th:field="*{ClaimType}" />
+
+                
+            <!-- holds defaulted service in case no selection is made   -->
+           <input style="visibility:hidden" 
+                  id="hiddenService"
+                  type="text"   
+                  th:field="*{Service}" />
+                 
+      
+
+         </div> <!-- end col --> 
+    </div> <!-- end row --> 
+               
+    </form> 
+
+</div> <!-- add styles -->
+<!--/div--> <!-- center styles -->
+ 
+    </html>
+    
+    

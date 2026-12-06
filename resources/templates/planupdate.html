@@ -1,0 +1,136 @@
+ 
+ <!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+ 
+ 
+        
+<div th:fragment="planupdate"> 
+
+<style>
+
+
+
+@media   (max-width: 1580px)
+{
+    /* smaller screen */
+
+     h3 { font-size: large; margin-left: 25%;  margin-top: 2%; margin-bottom: 2%;  }
+
+    .left { margin-left: 30% }  
+    .top { margin-top: 4%; margin-bottom: 4%; }
+
+    .para { font-size: large;}  
+    .lg { font-size: large; font-family: Arial }
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    h3 { font-size: x-large; margin-left: 35%; margin-top: 4% ; margin-bottom: 3%;}
+
+
+    .left { margin-left: 20% } 
+    .top { margin-top: 4%; margin-bottom: 4%; } 
+      
+    .lg { font-size: x-large; font-family: Arial }
+
+}
+
+
+</style>
+
+        
+<form method="post" th:object="${plan}"  th:action="@{/planupdate}"> 
+ 
+ <div class="container">  
+
+    <div class="row"><br></div>
+
+    <div class="row"><br></div>
+    
+    <div class="row"><br></div>
+  
+    <div class="row">
+  
+                    <div class='col-md-4'></div>
+    
+                    <div class='col-md-4'> 
+    
+                            <h3 th:style='${@lightBean.getHeaderStyle()}'>Update Plan</h3> 
+                            
+                    </div>
+    
+    </div>
+  
+    
+  
+    <div class="row"><br></div>
+    
+    <div class="row"><br></div>
+  
+            
+    <div class="row"> 
+  
+            <div class='col-md-4'></div>
+  
+            <div class='col-md-4'> 
+  
+                    <label th:style='${@lightBean.getLabelStyle()}' for='PlanName' class="lg st1 control-label">Plan Name:</label> <br>
+                    <input readonly type='text' class="lg st1 form-control" th:field="*{PlanName}"><br><br>
+  
+                    <label th:style='${@lightBean.getLabelStyle()}' for="Description" class="lg st1 control-label">Description:</label> <br>
+                    <input type='text' class="lg st1 form-control" th:field="*{PlanLiteral}"><br>
+  
+                    <label th:style='${@lightBean.getLabelStyle()}' for="Percent" class="lg st1 control-label">Percent:</label> <br>
+                    <input type='text' class="lg st1 form-control" th:field="*{Percent}"><br>
+  
+            </div>
+    </div> 
+     
+    
+    <div class="row"><br></div>
+    
+    <div class="row" style="margin-left: 380px">   
+   
+                    <button type="submit" class="lg st1 b1 btn btn-primary st1">Update Plan</button>  
+                   
+                    <a th:href="@{/planlist}"
+                       class="lg st1 b1 btn btn-primary st1">Plan List</a>  
+  
+    </div>
+  
+    <div class="row"><br></div>
+     
+    <div class="row"> 
+  
+            <div class='col-md-4'></div>
+    
+            <div class='col-md-6 message'
+                 style="color:burlywood;font-family:arial;font-size:large;">  
+  
+                 <div th:style='${@lightBean.getMessageStyle()}'> 
+                        <!-- session bean message will override default if set. -->
+                        <div th:unless="${@sessionBean.GetMessage().equals('')}">
+                        <text class="lg" th:text="${@sessionBean.GetMessage()}"/>
+                        </div>
+                        <div th:if="${@sessionBean.GetMessage().equals('')}">
+                        <text class="lg">Enter Data for plan update</text>
+                        </div>
+                 </div>
+                    
+            </div>
+  
+    </div>
+   
+   
+  
+  </div> 
+
+  </form>
+
+  </div>
+  
+  

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+ 
+<div th:fragment="links(navbarClass,navClass,optionalStyle,signedOut,signedIn,
+                        showStyleLink,styleLink,showColorLink,colorLink,
+                        custId,customerName)">
+
+<style>
+
+    p {color: navajowhite; font-size: x-large;}
+    
+    /* change to navajowhite stop underline */
+    
+    a:hover { text-decoration:none; color: navajowhite; }  /* highlight link hover to goldenrod */ 
+
+    .bottom-white { border-bottom: 1px white solid;} 
+    
+    .bottom-blue { border-bottom: 1px blue solid;}
+
+    .blue-link { color: blue }
+
+
+    .stuck {    position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 999;
+                width: 100%;
+                height: 55px;
+            }
+    
+
+    
+@media   (max-width: 1580px)
+{
+    /* smaller screen */ 
+
+    .out { font-style: large; margin-left: 140px; } 
+    .in { font-style: x-large; margin-left: 40px; }  
+    li { margin-left: 55px }
+
+}
+
+
+@media   (min-width: 1580px)
+{
+    /* larger screen */ 
+
+    .out { font-style: larger; margin-left: 140px; } 
+    .in { font-style: x-large; margin-left: 40px; }  
+    li { font-size: larger; margin-left: 95px }
+   
+}
+
+ 
+
+</style>   
+
+    <!-- div id="debug">
+
+       
+        <p>navbarclass</p>
+        <p th:text="${navbarClass}"></p>
+        <p>navclass</p>
+        <p th:text="${navClass}"></p>
+        <p>optinal style</p>
+        <p th:text="${optionalStyle}"></p> 
+
+         <p>signed out</p>
+        <p th:text="${signedOut}"></p>
+
+        <p>signed in</p>
+        <p th:text="${signedIn}"></p> 
+        
+
+
+
+    </div -->
+ 
+   
+
+    <div th:if="${signedOut}"> 
+
+    <nav th:class="${navbarClass}">
+
+        <ul> 
+            <li><a  th:href="@{/start}" 
+                    th:class="${navClass}"
+                    th:style="${optionalStyle}">
+                    E10Insurance
+            </a></li> 
+
+            <li><a  th:class="${navClass}" th:href="@{/start}">Start</a></li>
+                
+            <li><a  th:class="${navClass}" th:href="@{/classic}">Classic</a></li>
+
+            <li><a  th:class="${navClass}" th:href="@{/register0}">Register</a></li> 
+
+            <li><a   th:class="${navClass}" th:href="@{/signin0}">Signin</a></li>  
+            
+            <li><a   th:class="${navClass}" th:href="@{/about}">About</a></li>  
+            
+            <li><a   th:class="${navClass}" th:href="@{/switch}">Light Switch</a></li> 
+            
+            <li><a   th:class="${navClass}" th:href="@{/admin0}">Admin</a></li>
+
+        
+        </ul>
+
+    </nav>
+
+    </div>
+ 
+
+    <div th:if="${signedIn}"> 
+
+        <nav th:class="${navbarClass}">
+
+        <ul>  
+
+            <li><a  th:href="@{/fullmenu}"
+                th:class="${navClass}"
+                th:style="${optionalStyle}">
+                E10Insurance
+           </a></li> 
+           
+            <li><a  th:class="${navClass}" th:href="@{/menu}">Menu</a></li> 
+
+            <li><a  th:class="${navClass}" th:href="@{/update}">Update</a></li> 
+            
+            <li><a  th:class="${navClass}" th:href="@{/claim}">Claim</a></li>
+
+            <li><a  th:class="${navClass}" th:href="@{/history}">History</a></li>
+
+            <li><a  th:class="${navClass}" th:href="@{/plan}">Plan</a></li> 
+            
+            <li th:if="${showStyleLink == true}"> 
+                    <a th:class="${navClass}" th:href="@{/style}">
+                       <text th:text="${styleLink}"> 
+                   </a></li> 
+            
+            <li th:if="${showColorLink == true}"> 
+                   <a th:class="${navClass}" th:href="@{/color}">
+                      <text th:text="${colorLink}">
+                   </a></li>
+
+            <li><a  th:class="${navClass}" th:href="@{/signout}">Sign Out</a></li>  
+            
+            <li><a  th:class="${navClass}" th:href="@{/switch}">Light Switch</a></li> 
+
+            <li><a  th:class="${navClass}" th:href="@{/menu}"
+                 th:style="${optionalStyle}"> 
+                <text th:text="${custId}"/>
+                <text th:text="${customerName}"/>
+            </a></li> 
+
+        </ul>
+
+    </nav>
+
+    </div>   
+ 
+    
+</div>
+    
